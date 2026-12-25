@@ -16,8 +16,9 @@
   },
   "devDependencies": {
     "@types/node": "^22",
-    "typescript": "^5.9.3",
+    "lightningcss": "1.33.0",
     "playwright": "1.62.0",
-    "lightningcss": "1.33.0"
+    "typescript": "^5.9.3",
+    "wrangler": "4.176.0"
   }
 }
