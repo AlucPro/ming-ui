@@ -1,0 +1,310 @@
+/* Ming UI 0.2.0 · prose, code blocks and data tables.
+   Scoped to .ming-prose / .ming-code / .ming-table inside [data-ming-ui="light"]; reading page chrome stays in the app. */
+
+/* ── Prose ────────────────────────────────────────────────────────────── */
+[data-ming-ui="light"] .ming-prose {
+  color: var(--ming-text);
+  font-family: var(--ming-font-mono);
+  font-size: var(--ming-size-en);
+  font-weight: 300;
+  line-height: var(--ming-leading-en);
+  overflow-wrap: anywhere;
+}
+[data-ming-ui="light"] .ming-prose:lang(zh),
+[data-ming-ui="light"] .ming-prose:lang(zh-CN) {
+  font-family: var(--ming-font-zh);
+  font-size: var(--ming-size-zh);
+  line-height: var(--ming-leading-zh);
+  line-break: strict;
+  text-wrap: pretty;
+}
+[data-ming-ui="light"] .ming-prose :is(h1, h2, h3, h4, h5, h6) {
+  margin: 1.6em 0 .55em;
+  font-weight: 500;
+  line-height: var(--ming-leading-en-heading);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+[data-ming-ui="light"] .ming-prose h1 {
+  margin: 0;
+  font-size: var(--ming-size-en-title);
+}
+[data-ming-ui="light"] .ming-prose h2 {
+  font-size: var(--ming-size-en-section);
+}
+[data-ming-ui="light"] .ming-prose :is(h3, h4, h5, h6) {
+  font-size: var(--ming-size-en-subsection);
+}
+[data-ming-ui="light"] .ming-prose :is(h1, h2, h3, h4, h5, h6):lang(zh),
+[data-ming-ui="light"] .ming-prose :is(h1, h2, h3, h4, h5, h6):lang(zh-CN) {
+  font-weight: 300;
+  line-height: var(--ming-leading-zh-heading);
+}
+[data-ming-ui="light"] .ming-prose h1:lang(zh),
+[data-ming-ui="light"] .ming-prose h1:lang(zh-CN) {
+  font-size: var(--ming-size-zh-title);
+}
+[data-ming-ui="light"] .ming-prose h2:lang(zh),
+[data-ming-ui="light"] .ming-prose h2:lang(zh-CN) {
+  font-size: var(--ming-size-zh-section);
+}
+[data-ming-ui="light"] .ming-prose :is(h3, h4, h5, h6):lang(zh),
+[data-ming-ui="light"] .ming-prose :is(h3, h4, h5, h6):lang(zh-CN) {
+  font-size: var(--ming-size-zh-subsection);
+}
+[data-ming-ui="light"] .ming-prose :is(p, ul, ol, blockquote, pre, figure) {
+  margin: 1em 0;
+}
+[data-ming-ui="light"] .ming-prose ul,
+[data-ming-ui="light"] .ming-prose ol {
+  padding-left: 1.6em;
+}
+[data-ming-ui="light"] .ming-prose li + li {
+  margin-top: .35em;
+}
+[data-ming-ui="light"] .ming-prose blockquote {
+  margin: 1em 0;
+  padding-left: 1em;
+  border-left: 2px solid var(--ming-quote-rule);
+  color: var(--ming-blockquote-text);
+}
+[data-ming-ui="light"] .ming-prose a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-style: solid;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+}
+[data-ming-ui="light"] .ming-prose a:is(:hover, :focus-visible) {
+  color: var(--ming-accent);
+  text-decoration-thickness: 2px;
+}
+[data-ming-ui="light"] .ming-prose strong {
+  font-weight: 500;
+}
+[data-ming-ui="light"] .ming-prose :lang(zh) strong,
+[data-ming-ui="light"] .ming-prose :lang(zh-CN) strong {
+  font-weight: 300;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: .22em;
+}
+[data-ming-ui="light"] .ming-prose :is(h2, h3, h4, h5, h6) strong {
+  text-decoration: none;
+  font-weight: inherit;
+}
+[data-ming-ui="light"] .ming-prose :is(h2, h3, h4, h5, h6) {
+  scroll-margin-top: 1.5rem;
+}
+[data-ming-ui="light"] .ming-prose :target {
+  border-left: 2px solid var(--ming-accent);
+  padding-left: .6em;
+}
+[data-ming-ui="light"] .ming-prose > :first-child {
+  margin-top: 0;
+}
+
+/* inline code, code blocks, preformatted text */
+[data-ming-ui="light"] .ming-prose code,
+[data-ming-ui="light"] .ming-prose pre,
+[data-ming-ui="light"] .ming-prose kbd,
+[data-ming-ui="light"] .ming-prose samp {
+  font-family: var(--ming-font-code);
+  font-size: var(--ming-size-en);
+  font-weight: 300;
+  line-height: var(--ming-leading-code);
+}
+[data-ming-ui="light"] .ming-prose code {
+  padding-inline: .15em;
+  background-color: var(--ming-surface-code);
+}
+[data-ming-ui="light"] .ming-prose pre code {
+  padding: 0;
+  background-color: var(--ming-surface-code);
+}
+[data-ming-ui="light"] .ming-prose pre {
+  max-width: 100%;
+  padding: 1em;
+  overflow-x: auto;
+  background-color: var(--ming-surface-code);
+  white-space: pre;
+  text-wrap: nowrap;
+}
+
+/* figures */
+[data-ming-ui="light"] .ming-prose figure {
+  margin: 1.5em 0;
+}
+[data-ming-ui="light"] .ming-prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: auto;
+}
+[data-ming-ui="light"] .ming-prose figcaption {
+  margin-top: 6px;
+  color: var(--ming-text-muted);
+  font-size: var(--ming-size-figure-caption);
+  text-align: center;
+}
+
+/* tables (Markdown output and DataTable) */
+[data-ming-ui="light"] .ming-prose table,
+[data-ming-ui="light"] .ming-table {
+  display: block;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+[data-ming-ui="light"] .ming-prose th,
+[data-ming-ui="light"] .ming-prose td,
+[data-ming-ui="light"] .ming-table th,
+[data-ming-ui="light"] .ming-table td {
+  padding: .4em .65em;
+  border: 1px solid var(--ming-border-field-admin);
+}
+[data-ming-ui="light"] .ming-prose th,
+[data-ming-ui="light"] .ming-table th {
+  font-weight: 700;
+}
+[data-ming-ui="light"] .ming-table caption {
+  padding-block: .35em;
+  color: var(--ming-text-meta);
+  font-size: var(--ming-size-meta);
+  text-align: left;
+  caption-side: top;
+}
+[data-ming-ui="light"] .ming-table .num,
+[data-ming-ui="light"] .ming-table [data-align="right"],
+[data-ming-ui="light"] .ming-table [align="right"],
+[data-ming-ui="light"] .ming-prose [data-align="right"],
+[data-ming-ui="light"] .ming-prose [align="right"] {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── CodeBlock ────────────────────────────────────────────────────────── */
+[data-ming-ui="light"] .ming-code {
+  max-width: 100%;
+  margin: 1em 0;
+  padding: 1em;
+  overflow-x: auto;
+  background-color: var(--ming-surface-code);
+  color: var(--ming-text);
+  font-family: var(--ming-font-code);
+  font-size: var(--ming-size-en);
+  font-weight: 300;
+  line-height: var(--ming-leading-code);
+  white-space: pre;
+  text-wrap: nowrap;
+}
+[data-ming-ui="light"] .ming-code-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1.2rem;
+  padding: .25em 1.15em;
+  border-bottom: 1px solid var(--ming-code-rule);
+  background-color: var(--ming-surface-code);
+  color: var(--ming-code-text);
+  font-family: var(--ming-font-mono);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+[data-ming-ui="light"] .ming-code-toolbar + .ming-code,
+[data-ming-ui="light"] .ming-code-toolbar + pre {
+  margin-top: 0;
+  tab-size: 2;
+  overflow-wrap: normal;
+}
+[data-ming-ui="light"] .ming-code-copy {
+  margin: 0;
+  padding: .4em .1em;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-style: solid;
+  text-underline-offset: .2em;
+}
+[data-ming-ui="light"] .ming-code-copy:not(:disabled):hover {
+  color: var(--ming-accent);
+}
+[data-ming-ui="light"] .ming-code-copy:disabled {
+  color: var(--ming-disabled-text);
+  cursor: default;
+}
+
+/* ── Reading helpers (shared by article page, preview and history) ────── */
+[data-ming-ui="light"] .ming-byline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25em 1.4em;
+  margin: .75rem 0 1.6rem;
+  color: var(--ming-text-muted);
+  font-family: var(--ming-font-mono);
+  font-size: var(--ming-size-byline);
+  font-weight: 300;
+  line-height: var(--ming-leading-byline);
+}
+[data-ming-ui="light"] .ming-byline a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-style: solid;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+}
+[data-ming-ui="light"] .ming-byline a:is(:hover, :focus-visible) {
+  color: var(--ming-accent);
+  text-decoration-thickness: 2px;
+}
+[data-ming-ui="light"] .ming-contents {
+  margin: 0 0 1.5em;
+  border-block: 1px solid var(--ming-contents-rule);
+}
+[data-ming-ui="light"] .ming-contents > summary {
+  padding: 10px 0;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: inherit;
+}
+[data-ming-ui="light"] .ming-contents nav {
+  display: grid;
+  gap: .5em;
+  justify-items: start;
+  padding: .3em 0 1.2em;
+}
+[data-ming-ui="light"] .ming-contents a {
+  max-width: 100%;
+}
+[data-ming-ui="light"] .ming-contents a:lang(zh),
+[data-ming-ui="light"] .ming-contents a:lang(zh-CN) {
+  font-family: "Study Mono", "Blog WenKai", serif;
+  font-size: var(--ming-size-zh);
+  font-weight: 300;
+  line-height: 1.55;
+}
+
+@media (max-width: 660px) {
+  [data-ming-ui="light"] .ming-prose table,
+  [data-ming-ui="light"] .ming-table {
+    font-size: 16px;
+  }
+  [data-ming-ui="light"] .ming-prose pre,
+  [data-ming-ui="light"] .ming-code {
+    padding: .8em;
+  }
+  [data-ming-ui="light"] .ming-code-toolbar {
+    padding-inline: .9em;
+  }
+  [data-ming-ui="light"] .ming-byline {
+    gap: .35em 1em;
+    font-size: var(--ming-size-byline);
+  }
+}

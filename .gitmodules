@@ -1,0 +1,3 @@
+[submodule ".ai-context"]
+	path = .ai-context
+	url = ../ming-ui-ai-context.git

@@ -1,0 +1,4 @@
+/* Layout only: colors, type, focus and control styling come from @alucpro/ming-ui-core. */
+.task-app { max-width: 76ch; margin: 24px auto; padding: 0 16px 48px; }
+.task-app > header { display: block; margin-bottom: 16px; }
+#tasks { list-style: none; padding: 0; margin: 16px 0 0; }

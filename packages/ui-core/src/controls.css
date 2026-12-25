@@ -1,0 +1,546 @@
+/* Ming UI 0.2.0 · controls.
+   Every rule is scoped to [data-ming-ui="light"] (the theme root itself or a descendant) or a .ming-* class
+   inside it. No bare element selectors, no global reset, no font binaries. */
+
+/* ── Link ─────────────────────────────────────────────────────────────── */
+[data-ming-ui="light"] .ming-link {
+  color: inherit;
+  text-decoration-style: solid;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+}
+[data-ming-ui="light"] .ming-link:is(:hover, :focus-visible) {
+  color: var(--ming-accent);
+  text-decoration-thickness: 2px;
+}
+
+/* ── Button ───────────────────────────────────────────────────────────── */
+[data-ming-ui="light"] .ming-button {
+  display: inline-block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-style: solid;
+  text-underline-offset: .2em;
+  text-align: center;
+}
+[data-ming-ui="light"] .ming-button:not(:disabled):hover {
+  color: var(--ming-accent);
+}
+[data-ming-ui="light"] .ming-button:disabled {
+  color: var(--ming-disabled-text);
+  cursor: default;
+}
+[data-ming-ui="light"] .ming-button[aria-busy="true"] {
+  cursor: progress;
+}
+[data-ming-ui="light"] .ming-button--primary {
+  background-color: var(--ming-action);
+  color: var(--ming-on-action);
+  padding: .52em .9em;
+  text-decoration: none;
+}
+[data-ming-ui="light"] .ming-button--primary:not(:disabled):hover {
+  background-color: var(--ming-accent);
+  color: var(--ming-on-action);
+}
+[data-ming-ui="light"] .ming-button--primary:disabled {
+  background-color: var(--ming-disabled-action);
+  color: var(--ming-on-action);
+  cursor: default;
+}
+[data-ming-ui="light"] .ming-button--danger {
+  color: var(--ming-danger-text);
+}
+[data-ming-ui="light"] .ming-button--danger:not(:disabled):hover {
+  color: var(--ming-accent);
+}
+[data-ming-ui="light"] .ming-button--danger:disabled {
+  color: var(--ming-disabled-text);
+}
+
+/* ── SearchField ──────────────────────────────────────────────────────── */
+[data-ming-ui="light"] .ming-search {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 24px 0 4px;
+  padding: 11px 12px;
+  color: var(--ming-input-text);
+  background-color: var(--ming-surface);
+  border: 1px solid var(--ming-border-field-admin);
+  border-radius: 0;
+  font-family: var(--ming-font-mono);
+  font-size: 16px;
+  font-weight: 300;
+  line-height: normal;
+}
+[data-ming-ui="light"] .ming-search::placeholder {
+  color: var(--ming-placeholder);
+  opacity: 1;
+}
+[data-ming-ui="light"] .ming-search--compact {
+  margin: 0;
+  padding: 9px 10px;
+  color: var(--ming-text);
+  border-color: var(--ming-border-field);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+[data-ming-ui="light"] .ming-search--compact::placeholder {
+  color: var(--ming-text-muted);
+}
+[data-ming-ui="light"] .ming-search:disabled {
+  color: var(--ming-disabled-text);
+  cursor: default;
+}
+
+/* ── Select (native) ──────────────────────────────────────────────────── */
+[data-ming-ui="light"] .ming-select {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 9px 10px;
+  color: var(--ming-text);
+  background-color: var(--ming-surface);
+  border: 1px solid var(--ming-border-field);
+  border-radius: 0;
+  font-family: var(--ming-font-mono);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: normal;
+}
+[data-ming-ui="light"] .ming-select:disabled {
+  color: var(--ming-disabled-text);
+  cursor: default;
+}
+
+/* ── FilterGroup ──────────────────────────────────────────────────────── */
+[data-ming-ui="light"] .ming-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.2em;
+}
+[data-ming-ui="light"] .ming-filter {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-style: solid;
+  text-underline-offset: .2em;
+}
+[data-ming-ui="light"] .ming-filter[aria-pressed="true"] {
+  color: var(--ming-text);
+  text-underline-offset: .35em;
+}
+[data-ming-ui="light"] .ming-filter[aria-pressed="false"] {
+  color: var(--ming-filter-inactive);
+}
+[data-ming-ui="light"] .ming-filter:not(:disabled):hover {
+  color: var(--ming-accent);
+}
+[data-ming-ui="light"] .ming-filter:disabled {
+  color: var(--ming-disabled-text);
+  cursor: default;
+}
+
+/* ── Toolbar ──────────────────────────────────────────────────────────── */
+[data-ming-ui="light"] .ming-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 0 16px;
+  border-bottom: 1px solid var(--ming-rule);
+  background-color: var(--ming-surface);
+  color: var(--ming-text);
+  font-size: var(--ming-size-ui);
+  font-weight: 500;
+  line-height: var(--ming-leading-ui);
+}
+[data-ming-ui="light"] .ming-toolbar--sticky {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+[data-ming-ui="light"] .ming-toolbar-leading,
+[data-ming-ui="light"] .ming-toolbar-actions {
+  display: contents;
+}
+/* Writing keeps its state text on the left and pushes actions right; list toolbars use space-between. */
+[data-ming-ui="light"] .ming-toolbar-leading > :first-child:not(.ming-filters) {
+  margin-right: auto;
+}
+[data-ming-ui="light"] .ming-toolbar-leading:empty + .ming-toolbar-actions > :first-child {
+  margin-left: auto;
+}
+
+/* ── ListRow ──────────────────────────────────────────────────────────── */
+[data-ming-ui="light"] .ming-rows,
+[data-ming-ui="light"] .ming-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+/* Link layout: Blog archive rows (date column + title link). */
+[data-ming-ui="light"] .ming-row {
+  display: grid;
+  grid-template-columns: 6ch minmax(0, 1fr);
+  column-gap: 1ch;
+  row-gap: 0;
+  align-items: baseline;
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  color: inherit;
+  font-size: var(--ming-size-en);
+  font-weight: 300;
+  line-height: var(--ming-leading-en);
+}
+[data-ming-ui="light"] .ming-row:first-child {
+  padding-top: 0;
+}
+[data-ming-ui="light"] .ming-row:not(.ming-row--action):not(:has(> .ming-row-meta)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+[data-ming-ui="light"] .ming-row-meta {
+  display: block;
+  margin: 0;
+  color: var(--ming-text-muted);
+  font-family: var(--ming-font-mono);
+  font-size: var(--ming-size-time);
+  font-weight: 400;
+  line-height: var(--ming-leading-meta);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+[data-ming-ui="light"] .ming-row-title {
+  justify-self: start;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  line-height: var(--ming-leading-row-link);
+}
+[data-ming-ui="light"] a.ming-row-title {
+  display: block;
+}
+[data-ming-ui="light"] .ming-row-title:is([lang="zh-CN"], :lang(zh)) {
+  font-family: var(--ming-font-zh);
+  font-size: var(--ming-size-zh);
+  font-weight: 300;
+  line-height: var(--ming-leading-zh);
+}
+/* Action layout: Admin rows rendered as one full-width button. */
+[data-ming-ui="light"] .ming-row--action {
+  display: list-item;
+  grid-template-columns: none;
+  gap: normal;
+  row-gap: normal;
+  column-gap: normal;
+  align-items: normal;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--ming-rule);
+  font-size: var(--ming-size-en);
+  line-height: var(--ming-leading-en);
+}
+[data-ming-ui="light"] .ming-row-button {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.3em;
+  width: 100%;
+  margin: 0;
+  padding: 18px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font-family: var(--ming-font-zh);
+  font-size: var(--ming-size-row-title);
+  font-weight: 300;
+  line-height: var(--ming-leading-row);
+  text-align: left;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-style: solid;
+  text-underline-offset: .2em;
+}
+[data-ming-ui="light"] .ming-row-button:not(:disabled):hover {
+  color: var(--ming-accent);
+}
+[data-ming-ui="light"] .ming-row-button:disabled {
+  color: var(--ming-disabled-text);
+  cursor: default;
+}
+[data-ming-ui="light"] .ming-row--action .ming-row-title {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  justify-self: auto;
+  overflow-wrap: anywhere;
+  font: inherit;
+  line-height: var(--ming-leading-row);
+}
+[data-ming-ui="light"] .ming-row--action .ming-row-meta,
+[data-ming-ui="light"] .ming-row-title .ming-row-meta {
+  display: block;
+  margin-top: 4px;
+  color: var(--ming-row-meta);
+  font-size: 12px;
+  font-weight: 300;
+  line-height: var(--ming-leading-row);
+}
+[data-ming-ui="light"] .ming-row-trailing {
+  flex: none;
+  margin: 0;
+  color: var(--ming-text-meta);
+  font-family: var(--ming-font-ui);
+  font-size: var(--ming-size-meta);
+  font-weight: 400;
+  line-height: var(--ming-leading-row);
+  text-decoration: none;
+}
+
+/* ── Notice ───────────────────────────────────────────────────────────── */
+[data-ming-ui="light"] .ming-notice {
+  margin: 1em 0;
+  line-height: 1.45;
+}
+[data-ming-ui="light"] .ming-notice--error {
+  color: var(--ming-error);
+  font-size: 14px;
+}
+[data-ming-ui="light"] .ming-notice--status {
+  color: var(--ming-accent);
+}
+[data-ming-ui="light"] .ming-notice-action {
+  margin: 0 1em 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-style: solid;
+  text-underline-offset: .2em;
+}
+[data-ming-ui="light"] .ming-notice-action:not(:disabled):hover,
+[data-ming-ui="light"] .ming-notice .ming-button:not(:disabled):hover {
+  color: var(--ming-accent);
+}
+[data-ming-ui="light"] .ming-notice-action:disabled {
+  color: var(--ming-disabled-text);
+  cursor: default;
+}
+[data-ming-ui="light"] .ming-notice > .ming-button {
+  margin-right: 1em;
+}
+
+/* ── EmptyState ───────────────────────────────────────────────────────── */
+[data-ming-ui="light"] .ming-empty {
+  margin: 6px 0 24px;
+  padding: 24px 0;
+  border-top: 1px solid currentColor;
+  color: var(--ming-text-muted);
+  font-family: var(--ming-font-mono);
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.6;
+}
+[data-ming-ui="light"] .ming-empty-action {
+  margin-left: .6em;
+}
+[data-ming-ui="light"] .ming-empty-action .ming-button,
+[data-ming-ui="light"] .ming-empty-action .ming-link {
+  font: inherit;
+  color: var(--ming-text);
+}
+
+/* ── ModuleSwitcher ───────────────────────────────────────────────────── */
+[data-ming-ui="light"] .ming-modules {
+  position: relative;
+}
+[data-ming-ui="light"] .ming-modules-trigger {
+  display: inline-block;
+  min-height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-style: solid;
+  text-underline-offset: .2em;
+}
+[data-ming-ui="light"] .ming-modules-trigger:not(:disabled):hover {
+  color: var(--ming-accent);
+}
+[data-ming-ui="light"] .ming-modules nav {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 11;
+  display: block;
+  width: 10rem;
+  padding: 4px;
+  background-color: var(--ming-surface);
+  border: 1px solid var(--ming-rule);
+  font-size: 15px;
+  font-weight: inherit;
+  line-height: inherit;
+}
+[data-ming-ui="light"] .ming-modules nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  color: inherit;
+  text-decoration: none;
+}
+[data-ming-ui="light"] .ming-modules nav a:is(:hover, :focus-visible) {
+  background-color: var(--ming-surface-hover);
+  color: var(--ming-accent);
+}
+[data-ming-ui="light"] .ming-modules nav a span {
+  color: var(--ming-accent);
+}
+
+/* ── Disclosure ───────────────────────────────────────────────────────── */
+[data-ming-ui="light"] .ming-disclosure > summary {
+  cursor: pointer;
+  padding: 10px 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: inherit;
+}
+[data-ming-ui="light"] .ming-disclosure > summary:hover {
+  color: var(--ming-accent);
+}
+
+/* ── Dialog ───────────────────────────────────────────────────────────── */
+[data-ming-ui="light"] .ming-dialog {
+  width: min(420px, 92vw);
+  max-width: none;
+  max-height: 85dvh;
+  margin: auto;
+  padding: 26px;
+  border: 0;
+  border-radius: 0;
+  color: var(--ming-input-text);
+  background-color: var(--ming-surface);
+  font-family: var(--ming-font-ui);
+  font-size: var(--ming-size-en);
+  font-weight: 300;
+  line-height: var(--ming-leading-en);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+[data-ming-ui="light"] .ming-dialog::backdrop {
+  background: var(--ming-backdrop);
+}
+[data-ming-ui="light"] .ming-dialog--wide {
+  width: min(730px, 94vw);
+  padding: 0 22px 22px;
+}
+[data-ming-ui="light"] .ming-dialog-head {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 0 16px;
+  border-bottom: 1px solid var(--ming-rule);
+  background-color: var(--ming-surface);
+  font-size: var(--ming-size-dialog);
+  font-weight: 500;
+  line-height: var(--ming-leading-ui);
+}
+[data-ming-ui="light"] .ming-dialog-title {
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+}
+[data-ming-ui="light"] .ming-dialog-close {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-style: solid;
+  text-underline-offset: .2em;
+}
+[data-ming-ui="light"] .ming-dialog-close:not(:disabled):hover {
+  color: var(--ming-accent);
+}
+[data-ming-ui="light"] .ming-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+@media (max-width: 660px) {
+  [data-ming-ui="light"] .ming-search--compact {
+    font-size: 16px;
+  }
+  [data-ming-ui="light"] .ming-toolbar {
+    font-size: var(--ming-size-ui);
+    line-height: var(--ming-leading-ui);
+  }
+  [data-ming-ui="light"] .ming-button--primary {
+    padding-inline: 8px;
+  }
+  [data-ming-ui="light"] .ming-search,
+  [data-ming-ui="light"] .ming-search--compact {
+    font-size: 16px;
+  }
+  [data-ming-ui="light"] .ming-row-meta {
+    font-size: var(--ming-size-time);
+  }
+  [data-ming-ui="light"] .ming-row-button {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  [data-ming-ui="light"] .ming-row-trailing {
+    font-size: var(--ming-size-meta);
+  }
+  [data-ming-ui="light"] .ming-dialog-head {
+    font-size: var(--ming-size-ui);
+  }
+}
+@media (max-width: 420px) {
+  [data-ming-ui="light"] .ming-toolbar .ming-filters {
+    gap: .9em;
+  }
+}

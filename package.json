@@ -1,0 +1,23 @@
+{
+  "name": "ming-ui",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.7.1",
+  "scripts": {
+    "dev": "pnpm ui:dev",
+    "build": "pnpm ui:build",
+    "check": "pnpm build && tsc --noEmit && pnpm ui:check",
+    "test": "pnpm ui:test",
+    "ui:dev": "pnpm --filter @ming/ui-docs dev:docs",
+    "ui:build": "pnpm --filter @ming/ui-docs build:docs",
+    "ui:check": "node scripts/ui-v1/check.mjs",
+    "ui:test": "pnpm pack:ui && node scripts/ui-v1/test.mjs",
+    "pack:ui": "pnpm check && node scripts/pack.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "typescript": "^5.9.3",
+    "playwright": "1.62.0",
+    "lightningcss": "1.33.0"
+  }
+}

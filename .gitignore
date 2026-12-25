@@ -1,0 +1,10 @@
+node_modules/
+.pnpm-store/
+.local/
+dist/
+artifacts/
+apps/ui-docs/public/
+.env*
+.DS_Store
+examples/task-board/vendor/
+ai-content/

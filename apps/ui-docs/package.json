@@ -1,0 +1,22 @@
+{
+  "name": "@ming/ui-docs",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Ming UI component documentation, examples and interaction scenarios.",
+  "scripts": {
+    "dev:docs": "node scripts/sync-docs-assets.mjs && vite --host 127.0.0.1 --port 4323 --strictPort",
+    "build:docs": "node scripts/sync-docs-assets.mjs && vite build && node scripts/public-content.mjs"
+  },
+  "dependencies": {
+    "@alucpro/ming-ui-core": "workspace:*",
+    "@alucpro/ming-ui-react": "workspace:*",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "vite": "8.4.4",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0"
+  }
+}

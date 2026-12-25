@@ -1,0 +1,539 @@
+{
+  "schemaVersion": 1,
+  "libraryVersion": "0.2.0",
+  "components": [
+    {
+      "name": "Link",
+      "batch": "A",
+      "className": "ming-link",
+      "platforms": [
+        "html"
+      ],
+      "requiredProps": [
+        "href",
+        "children"
+      ],
+      "optionalProps": [
+        "target",
+        "rel",
+        "lang",
+        "external"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "visited"
+      ],
+      "checks": [
+        "V03",
+        "V04",
+        "V10",
+        "V11"
+      ],
+      "example": "apps/ui-docs/src/examples/LinkExample.html",
+      "docsAnchor": "/components/#link"
+    },
+    {
+      "name": "Button",
+      "batch": "A",
+      "className": "ming-button",
+      "platforms": [
+        "html",
+        "react"
+      ],
+      "requiredProps": [
+        "children"
+      ],
+      "optionalProps": [
+        "variant",
+        "busy",
+        "busyLabel",
+        "disabled",
+        "type",
+        "onClick"
+      ],
+      "states": [
+        "plain",
+        "primary",
+        "danger",
+        "disabled",
+        "busy",
+        "hover",
+        "focus-visible"
+      ],
+      "checks": [
+        "V03",
+        "V06",
+        "V07",
+        "V09",
+        "V10",
+        "V11"
+      ],
+      "example": "apps/ui-docs/src/examples/ButtonExample.tsx",
+      "docsAnchor": "/components/#button",
+      "reactImport": "@alucpro/ming-ui-react",
+      "exportName": "Button"
+    },
+    {
+      "name": "SearchField",
+      "batch": "A",
+      "className": "ming-search",
+      "platforms": [
+        "html",
+        "react"
+      ],
+      "requiredProps": [
+        "label",
+        "value",
+        "onValueChange"
+      ],
+      "optionalProps": [
+        "onClear",
+        "onCompositionChange",
+        "disabled",
+        "placeholder",
+        "name",
+        "id",
+        "ref"
+      ],
+      "states": [
+        "empty",
+        "typing",
+        "composing",
+        "filled",
+        "disabled",
+        "hover",
+        "focus-visible"
+      ],
+      "checks": [
+        "V03",
+        "V04",
+        "V06",
+        "V10",
+        "V11"
+      ],
+      "example": "apps/ui-docs/src/examples/SearchFieldExample.tsx",
+      "docsAnchor": "/components/#search-field",
+      "reactImport": "@alucpro/ming-ui-react",
+      "exportName": "SearchField"
+    },
+    {
+      "name": "Select",
+      "batch": "A",
+      "className": "ming-select",
+      "platforms": [
+        "html"
+      ],
+      "requiredProps": [
+        "options",
+        "value",
+        "onChange"
+      ],
+      "optionalProps": [
+        "label",
+        "aria-label",
+        "name",
+        "id",
+        "disabled"
+      ],
+      "states": [
+        "all",
+        "selected",
+        "disabled",
+        "focus-visible"
+      ],
+      "checks": [
+        "V03",
+        "V04",
+        "V10",
+        "V11"
+      ],
+      "example": "apps/ui-docs/src/examples/SelectExample.html",
+      "docsAnchor": "/components/#select"
+    },
+    {
+      "name": "FilterGroup",
+      "batch": "A",
+      "className": "ming-filters",
+      "platforms": [
+        "html",
+        "react"
+      ],
+      "requiredProps": [
+        "label",
+        "items",
+        "value",
+        "onChange"
+      ],
+      "optionalProps": [
+        "disabled",
+        "className",
+        "id"
+      ],
+      "states": [
+        "selected",
+        "unselected",
+        "hover",
+        "focus-visible",
+        "disabled"
+      ],
+      "checks": [
+        "V03",
+        "V06",
+        "V08",
+        "V10",
+        "V11"
+      ],
+      "example": "apps/ui-docs/src/examples/FilterGroupExample.tsx",
+      "docsAnchor": "/components/#filter-group",
+      "reactImport": "@alucpro/ming-ui-react",
+      "exportName": "FilterGroup"
+    },
+    {
+      "name": "Toolbar",
+      "batch": "A",
+      "className": "ming-toolbar",
+      "platforms": [
+        "html",
+        "react"
+      ],
+      "requiredProps": [],
+      "optionalProps": [
+        "leading",
+        "actions",
+        "sticky",
+        "className"
+      ],
+      "states": [
+        "default",
+        "sticky",
+        "wrapped"
+      ],
+      "checks": [
+        "V03",
+        "V06",
+        "V07",
+        "V10",
+        "V11"
+      ],
+      "example": "apps/ui-docs/src/examples/ToolbarExample.tsx",
+      "docsAnchor": "/components/#toolbar",
+      "reactImport": "@alucpro/ming-ui-react",
+      "exportName": "Toolbar"
+    },
+    {
+      "name": "ListRow",
+      "batch": "A",
+      "className": "ming-row",
+      "platforms": [
+        "html",
+        "react"
+      ],
+      "requiredProps": [
+        "title"
+      ],
+      "optionalProps": [
+        "meta",
+        "trailing",
+        "href",
+        "onActivate",
+        "disabled",
+        "lang",
+        "target",
+        "rel"
+      ],
+      "states": [
+        "link",
+        "action",
+        "disabled",
+        "hover",
+        "focus-visible"
+      ],
+      "checks": [
+        "V03",
+        "V04",
+        "V06",
+        "V07",
+        "V08",
+        "V10",
+        "V11"
+      ],
+      "example": "apps/ui-docs/src/examples/ListRowExample.tsx",
+      "docsAnchor": "/components/#list-row",
+      "reactImport": "@alucpro/ming-ui-react",
+      "exportName": "ListRow"
+    },
+    {
+      "name": "Notice",
+      "batch": "A",
+      "className": "ming-notice",
+      "platforms": [
+        "html",
+        "react"
+      ],
+      "requiredProps": [
+        "message"
+      ],
+      "optionalProps": [
+        "kind",
+        "action",
+        "onAction",
+        "disabled",
+        "children"
+      ],
+      "states": [
+        "status",
+        "error",
+        "with-action",
+        "disabled-action"
+      ],
+      "checks": [
+        "V03",
+        "V06",
+        "V07",
+        "V09",
+        "V10",
+        "V11"
+      ],
+      "example": "apps/ui-docs/src/examples/NoticeExample.tsx",
+      "docsAnchor": "/components/#notice",
+      "reactImport": "@alucpro/ming-ui-react",
+      "exportName": "Notice"
+    },
+    {
+      "name": "EmptyState",
+      "batch": "A",
+      "className": "ming-empty",
+      "platforms": [
+        "html",
+        "react"
+      ],
+      "requiredProps": [
+        "message"
+      ],
+      "optionalProps": [
+        "reason",
+        "action",
+        "hidden",
+        "className"
+      ],
+      "states": [
+        "empty",
+        "filtered",
+        "with-action"
+      ],
+      "checks": [
+        "V03",
+        "V04",
+        "V06",
+        "V10",
+        "V11"
+      ],
+      "example": "apps/ui-docs/src/examples/EmptyStateExample.tsx",
+      "docsAnchor": "/components/#empty-state",
+      "reactImport": "@alucpro/ming-ui-react",
+      "exportName": "EmptyState"
+    },
+    {
+      "name": "ModuleSwitcher",
+      "batch": "B",
+      "className": "ming-modules",
+      "platforms": [
+        "html",
+        "react"
+      ],
+      "requiredProps": [
+        "label",
+        "current",
+        "links"
+      ],
+      "optionalProps": [
+        "onOpenChange",
+        "menuLabel",
+        "className"
+      ],
+      "states": [
+        "closed",
+        "open",
+        "current",
+        "disabled"
+      ],
+      "checks": [
+        "V03",
+        "V08",
+        "V10",
+        "V11"
+      ],
+      "example": "apps/ui-docs/src/examples/ModuleSwitcherExample.tsx",
+      "docsAnchor": "/components/#module-switcher",
+      "reactImport": "@alucpro/ming-ui-react",
+      "exportName": "ModuleSwitcher"
+    },
+    {
+      "name": "Disclosure",
+      "batch": "B",
+      "className": "ming-disclosure",
+      "platforms": [
+        "html"
+      ],
+      "requiredProps": [
+        "summary",
+        "children"
+      ],
+      "optionalProps": [
+        "open",
+        "name",
+        "onToggle"
+      ],
+      "states": [
+        "closed",
+        "open",
+        "focus-visible"
+      ],
+      "checks": [
+        "V03",
+        "V05",
+        "V09",
+        "V10",
+        "V11"
+      ],
+      "example": "apps/ui-docs/src/examples/DisclosureExample.html",
+      "docsAnchor": "/components/#disclosure"
+    },
+    {
+      "name": "Dialog",
+      "batch": "B",
+      "className": "ming-dialog",
+      "platforms": [
+        "html",
+        "react"
+      ],
+      "requiredProps": [
+        "title",
+        "open",
+        "onClose"
+      ],
+      "optionalProps": [
+        "initialFocus",
+        "returnFocus",
+        "actions",
+        "children",
+        "className"
+      ],
+      "states": [
+        "closed",
+        "open",
+        "confirm",
+        "destructive"
+      ],
+      "checks": [
+        "V03",
+        "V05",
+        "V07",
+        "V10",
+        "V11"
+      ],
+      "example": "apps/ui-docs/src/examples/DialogExample.tsx",
+      "docsAnchor": "/components/#dialog",
+      "reactImport": "@alucpro/ming-ui-react",
+      "exportName": "Dialog"
+    },
+    {
+      "name": "Prose",
+      "batch": "B",
+      "className": "ming-prose",
+      "platforms": [
+        "html"
+      ],
+      "requiredProps": [
+        "lang",
+        "children"
+      ],
+      "optionalProps": [
+        "className",
+        "data-*"
+      ],
+      "states": [
+        "en",
+        "zh",
+        "mobile",
+        "target"
+      ],
+      "checks": [
+        "V02",
+        "V03",
+        "V05",
+        "V07",
+        "V10",
+        "V11"
+      ],
+      "example": "apps/ui-docs/src/examples/ProseExample.html",
+      "docsAnchor": "/components/#prose"
+    },
+    {
+      "name": "CodeBlock",
+      "batch": "B",
+      "className": "ming-code",
+      "platforms": [
+        "html"
+      ],
+      "requiredProps": [
+        "code"
+      ],
+      "optionalProps": [
+        "language",
+        "toolbar",
+        "onCopy"
+      ],
+      "states": [
+        "static",
+        "copyable",
+        "copied",
+        "copy-denied",
+        "long-line"
+      ],
+      "checks": [
+        "V03",
+        "V05",
+        "V07",
+        "V10",
+        "V11"
+      ],
+      "example": "apps/ui-docs/src/examples/CodeBlockExample.html",
+      "docsAnchor": "/components/#code-block"
+    },
+    {
+      "name": "DataTable",
+      "batch": "B",
+      "className": "ming-table",
+      "platforms": [
+        "html"
+      ],
+      "requiredProps": [
+        "caption",
+        "headers",
+        "rows"
+      ],
+      "optionalProps": [
+        "numeric-columns",
+        "scrollable",
+        "align"
+      ],
+      "states": [
+        "static",
+        "wide-scroll",
+        "numeric"
+      ],
+      "checks": [
+        "V03",
+        "V05",
+        "V07",
+        "V10",
+        "V11"
+      ],
+      "example": "apps/ui-docs/src/examples/DataTableExample.html",
+      "docsAnchor": "/components/#data-table"
+    }
+  ]
+}

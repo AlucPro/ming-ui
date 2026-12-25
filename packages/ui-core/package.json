@@ -1,0 +1,21 @@
+{
+  "name": "@alucpro/ming-ui-core",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Ming UI light theme, control styles and prose styles for console and reading surfaces.",
+  "exports": {
+    "./theme.css": "./src/theme.css",
+    "./controls.css": "./src/controls.css",
+    "./prose.css": "./src/prose.css",
+    "./tokens.json": "./src/tokens.json",
+    "./components.json": "./src/components.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "AI.md",
+    "CHANGELOG.md"
+  ]
+}
