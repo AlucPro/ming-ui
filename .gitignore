@@ -8,3 +8,4 @@ apps/ui-docs/public/
 .DS_Store
 examples/task-board/vendor/
 ai-content/
+.wrangler/
