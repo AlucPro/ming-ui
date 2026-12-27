@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@alucpro/ming-ui-core/theme.css'
 import '@alucpro/ming-ui-core/controls.css'
@@ -18,53 +18,79 @@ const TASKS: Task[] = [
 ]
 
 function App() {
+  const search = useRef<HTMLInputElement>(null)
+  const refreshButton = useRef<HTMLButtonElement>(null)
   const [query, setQuery] = useState('')
   const [selected, setSelected] = useState<string | null>(null)
   const [offline, setOffline] = useState(false)
   const [loading, setLoading] = useState(false)
-  const [error, setError] = useState('')
+  const [refreshFailed, setRefreshFailed] = useState(false)
   const [loadedAt, setLoadedAt] = useState('24 Dec 10:24:00')
-  const [tasks, setTasks] = useState(TASKS)
 
   async function refresh() {
     setLoading(true)
     await new Promise(resolve => setTimeout(resolve, 40))
-    if (offline) {
-      setError('Connection lost. Check the API and retry.')
-      setLoading(false)
-      return
-    }
-    setTasks(TASKS)
-    setLoadedAt('24 Dec 10:25:00')
-    setError('')
+    setRefreshFailed(offline)
+    if (!offline) setLoadedAt('24 Dec 10:25:00')
     setLoading(false)
   }
 
+  async function retry() {
+    await refresh()
+    // The retry button disappears on success. Respect anyone who already moved on.
+    requestAnimationFrame(() => {
+      if (document.activeElement === document.body) refreshButton.current?.focus()
+    })
+  }
+
+  function clearSearch() {
+    setQuery('')
+    search.current?.focus()
+  }
+
   const needle = query.trim().toLowerCase()
-  const visible = tasks.filter(task => (task.title + ' ' + task.id).toLowerCase().includes(needle))
+  const visible = TASKS.filter(task => (task.title + ' ' + task.id).toLowerCase().includes(needle))
+  const current = visible.find(task => task.id === selected)
 
   return (
     <main className="task-app">
       <header>
         <h1>Task board</h1>
-        <p>Ming UI consumer example · Last checked {loadedAt}</p>
+        <p>Last checked {loadedAt}</p>
       </header>
       <Toolbar
-        leading={<SearchField label="Search tasks" value={query} onValueChange={setQuery} placeholder="Search tasks" />}
+        leading={
+          <SearchField ref={search} label="Search by task name or ID" placeholder="Task name or ID"
+            value={query} onValueChange={setQuery} />
+        }
         actions={<>
-          <Button variant="primary" disabled={loading} busy={loading} busyLabel="Refreshing…" onClick={refresh}>Refresh</Button>
-          <Button onClick={() => setOffline(value => !value)}>{offline ? 'Go online' : 'Go offline'}</Button>
+          <Button ref={refreshButton} variant="primary" busy={loading} busyLabel="Refreshing…" onClick={refresh}>Refresh</Button>
+          <Button disabled={loading} onClick={() => setOffline(value => !value)}>{offline ? 'Go online' : 'Go offline'}</Button>
         </>}
       />
-      {error && <Notice kind="error" message={error} action="Retry" onAction={refresh} />}
-      {!error && <p role="status">{visible.length ? `${visible.length} tasks` : 'No matching tasks.'}</p>}
+      {refreshFailed && (
+        <Notice
+          kind={offline ? 'error' : 'status'}
+          message={offline ? 'You’re offline. You can still search this list.' : 'Back online. The list hasn’t updated yet.'}
+          action="Retry"
+          disabled={offline || loading}
+          onAction={retry}
+        />
+      )}
+      {!refreshFailed && (
+        <p role="status">
+          {visible.length ? (visible.length === 1 ? '1 task' : visible.length + ' tasks') : (
+            <>No matching tasks. <Button onClick={clearSearch}>Clear search</Button></>
+          )}
+        </p>
+      )}
       <ul id="tasks">
         {visible.map(task => (
           <ListRow key={task.id} title={task.title} meta={task.meta} trailing={task.status}
             disabled={loading} onActivate={() => setSelected(task.id)} />
         ))}
       </ul>
-      {selected && <p role="status">Selected: {selected}</p>}
+      {current && <p role="status">Selected: {current.title} ({current.id})</p>}
     </main>
   )
 }

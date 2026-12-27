@@ -95,27 +95,55 @@ export async function run(ctx) {
         bodyFont: getComputedStyle(document.body).fontFamily,
       }
     })
-    rec.record('consumer-theme-applied', style.accent === '#075b80' && style.buttonBg === 'rgb(24, 24, 22)' && style.buttonColor === 'rgb(255, 255, 255)' && style.searchType === 'search' && style.searchLabel === 'Search tasks' && style.searchFont === '16px', JSON.stringify(style))
-    const search = page.getByRole('searchbox', { name: 'Search tasks' })
+    rec.record('consumer-theme-applied', style.accent === '#075b80' && style.buttonBg === 'rgb(24, 24, 22)' && style.buttonColor === 'rgb(255, 255, 255)' && style.searchType === 'search' && style.searchLabel === 'Search by task name or ID' && style.searchFont === '16px', JSON.stringify(style))
+    const search = page.getByRole('searchbox', { name: 'Search by task name or ID' })
     await search.fill('Check')
     await page.waitForFunction(() => document.querySelectorAll('#tasks li').length === 4)
     rec.record('consumer-search', (await page.locator('#tasks li').count()) === 4 && (await search.inputValue()) === 'Check' && /4 tasks/.test(await page.locator('[role=status]').first().innerText()), 'SearchField filters tasks by title/id; count reflects 4 tasks matching "check" (including checklist)')
     await page.locator('#tasks li button').first().click()
-    rec.record('consumer-row-activate', /Selected: t1/.test(await page.locator('[role=status]').last().innerText()), 'ListRow onActivate selects the first matching task')
+    const selected = page.getByText('Selected: Check backup snapshot (t1)', { exact: true })
+    rec.record('consumer-row-activate', await selected.isVisible(), 'Selection shows name and ID')
+    await search.fill('t3')
+    rec.record('consumer-selection-hidden', !await page.getByText(/^Selected:/).count() && await page.getByText('1 task', { exact: true }).isVisible(), 'Searching by ID hides the previous selection and uses a singular count')
+    await search.fill('Check')
+    rec.record('consumer-selection-restored', await selected.isVisible(), 'Matching the selected row again restores its summary')
+
+    const retry = page.getByRole('button', { name: 'Retry' })
+    const refresh = page.getByRole('button', { name: 'Refresh', exact: true })
+    const lastCheck = page.locator('header p')
+    const results = page.locator('#tasks li')
     await page.getByRole('button', { name: 'Go offline' }).click()
-    await page.getByRole('button', { name: 'Refresh' }).click()
-    await page.waitForSelector('[role=alert]')
-    const offlineState = await page.evaluate(() => ({ alert: document.querySelector('[role=alert]')?.innerText ?? '', rows: document.querySelectorAll('#tasks li').length, value: document.querySelector('input[type=search]').value, time: document.querySelector('header p')?.innerText ?? '' }))
-    rec.record('consumer-failure-retains', /Connection lost/.test(offlineState.alert) && offlineState.rows === 4 && offlineState.value === 'Check', JSON.stringify(offlineState))
-    await page.getByRole('button', { name: 'Retry' }).click()
-    await page.waitForTimeout(120)
-    const stillOffline = await page.evaluate(() => ({ alert: !!document.querySelector('[role=alert]'), rows: document.querySelectorAll('#tasks li').length, value: document.querySelector('input[type=search]').value }))
-    rec.record('consumer-retry-offline', stillOffline.alert && stillOffline.rows === 4 && stillOffline.value === 'Check', JSON.stringify(stillOffline))
+    await refresh.click()
+    const alert = page.getByRole('alert')
+    await alert.waitFor()
+    rec.record('consumer-failure-retains', (await alert.innerText()).includes('offline') &&
+      await results.count() === 4 && await search.inputValue() === 'Check' &&
+      (await lastCheck.innerText()).includes('10:24:00'), 'Offline refresh retains the filtered list and previous timestamp')
+    await search.fill('t3')
+    rec.record('consumer-retry-offline', await retry.isDisabled() && await results.count() === 1 &&
+      (await results.first().innerText()).includes('Rotate storage keys'), 'Offline search still works while Retry is disabled')
+    await search.fill('Check')
     await page.getByRole('button', { name: 'Go online' }).click()
-    await page.getByRole('button', { name: 'Retry' }).click()
-    await page.waitForFunction(() => !document.querySelector('[role=alert]'))
-    const onlineState = await page.evaluate(() => ({ rows: document.querySelectorAll('#tasks li').length, value: document.querySelector('input[type=search]').value, time: document.querySelector('header p')?.innerText ?? '', status: document.querySelector('[role=status]')?.innerText ?? '' }))
-    rec.record('consumer-retry-succeeds', onlineState.rows === 4 && onlineState.value === 'Check' && /10:25:00/.test(onlineState.time) && /4 tasks/.test(onlineState.status), JSON.stringify(onlineState))
+    rec.record('consumer-reconnected', await alert.count() === 0 && await retry.isEnabled() &&
+      await page.getByRole('status').filter({ hasText: 'Back online' }).isVisible() &&
+      (await lastCheck.innerText()).includes('10:24:00'), 'Reconnecting does not imply a successful refresh')
+    await retry.press('Enter')
+    await page.getByText(/Last checked .*10:25:00/).waitFor()
+    await page.waitForFunction(() => document.activeElement?.textContent === 'Refresh')
+    rec.record('consumer-retry-succeeds', await results.count() === 4 && await search.inputValue() === 'Check' &&
+      await page.getByText('4 tasks', { exact: true }).isVisible() && await retry.count() === 0 &&
+      await refresh.evaluate(el => el === document.activeElement), 'Retry updates the time, keeps the query and returns focus to Refresh')
+
+    await page.setViewportSize({ width: 320, height: 800 })
+    await search.fill('t9')
+    const clear = page.getByRole('button', { name: 'Clear search' })
+    rec.record('consumer-no-match', await clear.isVisible() && await results.count() === 0 &&
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'No-match action fits at 320px')
+    await clear.press('Enter')
+    rec.record('consumer-recover-search', await results.count() === 6 && await search.inputValue() === '' &&
+      await search.evaluate(el => document.activeElement === el), 'Clear search restores all tasks and returns focus to input')
+    await page.setViewportSize({ width: 1024, height: 900 })
+    await search.fill('Check')
     await search.fill('')
     await page.waitForFunction(() => document.querySelectorAll('#tasks li').length === 6)
     rec.record('consumer-clear-focus', await search.evaluate(el => document.activeElement === el), 'focus stays on the search field after clearing')

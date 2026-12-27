@@ -68,7 +68,8 @@
         "V07",
         "V09",
         "V10",
-        "V11"
+        "V11",
+        "V12"
       ],
       "example": "apps/ui-docs/src/examples/ButtonExample.tsx",
       "docsAnchor": "/components/#button",
@@ -111,7 +112,8 @@
         "V04",
         "V06",
         "V10",
-        "V11"
+        "V11",
+        "V12"
       ],
       "example": "apps/ui-docs/src/examples/SearchFieldExample.tsx",
       "docsAnchor": "/components/#search-field",
@@ -215,7 +217,8 @@
         "V06",
         "V07",
         "V10",
-        "V11"
+        "V11",
+        "V12"
       ],
       "example": "apps/ui-docs/src/examples/ToolbarExample.tsx",
       "docsAnchor": "/components/#toolbar",
@@ -257,7 +260,8 @@
         "V07",
         "V08",
         "V10",
-        "V11"
+        "V11",
+        "V12"
       ],
       "example": "apps/ui-docs/src/examples/ListRowExample.tsx",
       "docsAnchor": "/components/#list-row",
@@ -294,7 +298,8 @@
         "V07",
         "V09",
         "V10",
-        "V11"
+        "V11",
+        "V12"
       ],
       "example": "apps/ui-docs/src/examples/NoticeExample.tsx",
       "docsAnchor": "/components/#notice",

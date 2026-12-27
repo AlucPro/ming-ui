@@ -208,7 +208,8 @@ export async function runCheck({ log = message => console.log('[ui:check] ' + me
     if (item.className !== className) problems.push('className')
     if (item.platforms?.slice().sort().join(',') !== platforms) problems.push('platforms')
     if (!Array.isArray(item.requiredProps) && name !== 'Link' && name !== 'Select' && name !== 'Disclosure' && name !== 'Prose' && name !== 'CodeBlock' && name !== 'DataTable') problems.push('requiredProps')
-    if (!Array.isArray(item.checks) || !item.checks.length || !item.checks.every(c => /^V\d\d/.test(c))) problems.push('checks')
+    if (!Array.isArray(item.states) || !item.states.length || item.states.some(state => typeof state !== 'string' || !state.trim())) problems.push('states')
+    if (!Array.isArray(item.checks) || !item.checks.includes('V11') || !item.checks.every(c => /^V\d\d/.test(c))) problems.push('checks')
     if (item.docsAnchor !== `/components/#${slug}`) problems.push('docsAnchor')
     if (!item.example || !exists(item.example)) problems.push('example missing: ' + item.example)
     if (REACT_EXPORTS.includes(name)) {

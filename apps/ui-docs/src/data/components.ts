@@ -576,7 +576,7 @@ export function GroupFilter() {
     intro: '普通进度用 `status`。只有需要立即处理的问题才用 `error`。',
     props: [
       { name: 'kind', type: "'status' | 'error'", defaultValue: "'status'", description: 'status 用于进度/普通提示（role=status）；error 用于阻塞失败（role=alert），文案说明对象和下一步。' },
-      { name: 'message', type: 'ReactNode', defaultValue: '—', required: true, description: '可读消息；错误要说明失败对象与当前保留状态，例如 “Offline. Showing results from 10:24.”' },
+      { name: 'message', type: 'ReactNode', defaultValue: '—', required: true, description: '可读消息；错误要说明失败对象与当前保留状态，例如 “Refresh failed. Showing results from 10:24.”' },
       { name: 'action', type: 'string', defaultValue: '—', description: '动作按钮文字，例如 Retry、View log；只有与 onAction 成对提供时才渲染 .ming-notice-action。' },
       { name: 'onAction', type: '() => void', defaultValue: '—', description: '动作处理函数；与 action 成对提供才渲染按钮；请求进行中可用 disabled 防止重复。' },
       { name: 'disabled', type: 'boolean', defaultValue: 'false', description: '禁用动作按钮（请求进行中或锁定），原生 disabled。' },
@@ -595,12 +595,12 @@ export function GroupFilter() {
       { name: 'error', description: '阻塞失败使用 error/alert；说明失败对象、旧数据/保留状态及下一步，不自动重试。' },
       { name: 'with action', description: 'action 与 onAction 成对时出现 `.ming-notice-action` 按钮，可键盘操作。' },
       { name: 'unpaired action', description: '只传 action 不传 onAction：不渲染按钮（反例见下）；disabled=true 时按钮存在但不可点击。' },
-      { name: 'disabled', description: '动作按钮原生 disabled；消息仍可读。' },
+      { name: 'disabled', description: '正在请求或已确定无法重试时停用按钮，消息仍可读。联网后恢复按钮，用 status 提醒用户列表尚未更新。' },
       { name: 'long message', description: '长消息自然换行，动作按钮不被挤出或遮住。' },
     ],
     keyboard: [
       'Notice 本身不可聚焦；动作按钮是一个 Tab 停靠点，Enter/Space 触发。',
-      'disabled 的动作按钮退出 Tab 顺序。',
+      '停用的动作按钮退出 Tab 顺序。重试成功后若按钮消失，页面应让焦点回到刷新入口，除非用户已移到其他控件。',
       '错误显示时由 role=alert 播报；后续更新是否再次播报由页面控制，避免每次刷新都重复打断。',
     ],
     a11y: [
@@ -614,7 +614,7 @@ export function GroupFilter() {
       why: '阻塞错误不会以 alert 播报；Retry 缺少 onAction，按约定不会渲染按钮，用户看见了错误却无路可走。',
       right: `<Notice
   kind="error"
-  message="Offline. Showing results from 10:24."
+  message="Refresh failed. Showing results from 10:24."
   action="Retry"
   onAction={retry}
 />`,
@@ -624,7 +624,7 @@ export function GroupFilter() {
 
 <Notice
   kind="error"
-  message="Offline. Showing results from 10:24."
+  message="Refresh failed. Showing results from 10:24."
   action="Retry"
   onAction={retry}
 />`,

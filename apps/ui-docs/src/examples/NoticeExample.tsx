@@ -17,7 +17,7 @@ export default function NoticeExample() {
     <div className="docs-example-stack">
       <FilterGroup label="Notice state" items={MODES} value={mode} onChange={setMode} />
       {mode === 'status' && (
-        <Notice kind="status" message="Draft saved. Your changes are in the local demo list." />
+        <Notice kind="status" message="Draft saved locally." />
       )}
       {mode === 'status-action' && (
         <Notice
@@ -30,7 +30,7 @@ export default function NoticeExample() {
       {mode === 'error' && (
         <Notice
           kind="error"
-          message={`Offline. Showing results from 10:24. Retry attempts: ${retries}.`}
+          message={`Refresh failed. Showing results from 10:24. Retry attempts: ${retries}.`}
           action="Retry"
           onAction={() => setRetries((n) => n + 1)}
         />

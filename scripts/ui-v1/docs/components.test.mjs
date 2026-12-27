@@ -612,7 +612,7 @@ export async function run(ctx = {}) {
         const alert = live.getByRole('alert')
         assertEqual(await alert.count(), 1, 'error notice is role=alert')
         assertEqual(await alert.getAttribute('role'), 'alert', 'explicit role=alert')
-        assertIncludes(await alert.innerText(), 'Offline', 'error message')
+        assertIncludes(await alert.innerText(), 'Refresh failed. Showing results from 10:24.', 'error names the failed action and retained results')
         const retry = alert.getByRole('button', { name: 'Retry', exact: true })
         assert(!(await retry.isDisabled()), 'paired Retry is enabled')
         await retry.click()

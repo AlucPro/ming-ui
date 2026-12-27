@@ -130,6 +130,7 @@ export async function run(ctx) {
     const ai = await text()
     const downloads = await page.evaluate(() => [...document.querySelectorAll('a[download]')].map(a => ({ href: a.getAttribute('href'), download: a.getAttribute('download'), text: a.textContent?.trim() })))
     check('ai-guide-rendered', ['SearchField', 'ListRow', 'Notice', '0.2.0', '@alucpro/ming-ui-react'].every(w => ai.includes(w)) && /(禁止|不要)/.test(ai), 'AI example includes version and package constraints')
+    check('ai-review', ai.includes('焦点') && ai.includes('清空搜索') && ai.includes('分隔线'), 'Design and recovery guidance accompanies the prompt')
     check('ai-downloads', ['/ai.md', '/components.json', '/tokens.json', '/changelog.md'].every(href => downloads.some(d => d.href === href)), JSON.stringify(downloads.map(d => d.href)))
     for (const file of ['ai.md', 'components.json', 'tokens.json']) {
       const response = await page.request.get(docsUrl + '/' + file)

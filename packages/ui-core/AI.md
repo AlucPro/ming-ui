@@ -9,6 +9,26 @@
 3. 本文件的“按页面任务选组件”表和示例文件；示例只用合成数据，不含真实接口或密钥。
 4. `tokens.json` 的语义色、字体栈、字号、间距、焦点；不要手写主题色，不要复制旧站 CSS。
 
+## 视觉与文案
+
+先看同类组件。使用 Ming UI 的字体栈、字号、行高、留白和分隔线表达层级。沿用主题的操作色、错误色和焦点外框。状态要能从文字或语义读出，不能只靠颜色。增加边框、图标或强调色前，先确认现有排版无法传达哪一项信息。
+
+- 从读者正在做的事写起。搜索框说明能搜哪些字段，按钮写执行的动作。保留已经清楚的短句，删去重复标题、实现细节和没有依据的评价。
+- 报错时说清哪一步没完成、哪些内容仍可用、下一步能做什么。只写已经确认的原因。刷新失败时可写“列表未更新，仍显示 10:24 的记录”，不要让普通用户排查接口。
+- 使用说明按实际操作顺序写，引用界面上真实的按钮名。用能复现的例子代替功能罗列。逐一核对数字、单复数、时间、条件和操作结果。不要把手动重试写成自动恢复。
+
+## 交互完整性检查
+
+新增组件或组合页面时，按实际支持的状态走一遍下表。只给适用的行为加测试。页面持有数据和请求状态，组件负责呈现、事件和可访问性。
+
+| 场景 | 验证方法 |
+| --- | --- |
+| 触发与反馈 | 用键盘和指针分别完成操作，核对可访问名称、焦点可见性和结果。忙碌时重复触发不能重复提交，结束后恢复可用。 |
+| 搜索与选择 | 试中文输入、清空、无数据、无匹配。清空能恢复结果时提供入口并把焦点还给输入框。单选提示与可见项一致，跨页多选要说明隐藏的选择。 |
+| 请求失败与恢复 | 保留查询、旧结果和上次成功时间。只有明确无法执行时才停用重试。联网后撤销过期的离线警告，数据更新成功后再改时间。不要自动重放结果未知的写入。 |
+| 焦点与退出 | 走完取消、关闭和成功路径。操作入口消失时把焦点移到合理的后续控件，用户已移走焦点时不要抢回。弹窗另验 Tab 循环和 Esc。 |
+| 内容与窄屏 | 检查语义结构、长标题、长提示和中英文换行。在 320px 下核对可读性与操作可达性，宽表格在容器内滚动。 |
+
 ## 导入路径（实际可用导出）
 
 - HTML / Astro / 任意静态页面：`@alucpro/ming-ui-core/theme.css`、`@alucpro/ming-ui-core/controls.css`、`@alucpro/ming-ui-core/prose.css`；`@alucpro/ming-ui-core/tokens.json`、`@alucpro/ming-ui-core/components.json`。
@@ -26,7 +46,7 @@
       </button>
     </li>
   </ul>
-  <p class="ming-notice ming-notice--error" role="alert">Connection lost. <button type="button" class="ming-notice-action">Retry</button></p>
+  <p class="ming-notice ming-notice--error" role="alert">Refresh failed. Showing results from 10:24. <button type="button" class="ming-notice-action">Retry</button></p>
 </main>
 ```
 
@@ -36,7 +56,7 @@ import '@alucpro/ming-ui-core/controls.css'
 import '@alucpro/ming-ui-core/prose.css'
 import { SearchField, Button, ListRow, Notice } from '@alucpro/ming-ui-react'
 
-<SearchField label="Search tasks" value={query} onValueChange={setQuery} onClear={() => setQuery('')} />
+<SearchField label="Search tasks" value={query} onValueChange={setQuery} />
 <Button variant="primary" busy={loading} busyLabel="Refreshing…" onClick={refresh}>Refresh</Button>
 ```
 
@@ -84,8 +104,9 @@ import { SearchField, Button, ListRow, Notice } from '@alucpro/ming-ui-react'
   "className": "ming-search",
   "platforms": ["html", "react"],
   "requiredProps": ["label", "value", "onValueChange"],
-  "optionalProps": ["onClear", "onCompositionChange", "disabled", "placeholder", "ref"],
-  "states": ["empty", "typing", "composing", "filled", "disabled"],
+  "optionalProps": ["onClear", "onCompositionChange", "disabled", "placeholder", "name", "id", "ref"],
+  "states": ["empty", "typing", "composing", "filled", "disabled", "hover", "focus-visible"],
+  "checks": ["V03", "V04", "V06", "V10", "V11", "V12"],
   "example": "apps/ui-docs/src/examples/SearchFieldExample.tsx",
   "docsAnchor": "/components/#search-field",
   "reactImport": "@alucpro/ming-ui-react",

@@ -26,7 +26,9 @@ export function SaveAction({ save }: { save: () => void }) {
 
 正文排版可再导入 `@alucpro/ming-ui-core/prose.css`。HTML 和 Astro 项目只需核心包，也可直接使用文档站生成的 `ming-ui.css`。升级时同步更新两个包和锁文件。回退时恢复原有依赖清单和锁文件。
 
-[任务列表示例](./examples/task-board)演示搜索、筛选结果、断网提示和重试。把整个目录复制到工作区外，将本仓库 pnpm pack:ui 生成的两个 tgz 放入示例的 vendor/ 目录，执行 `pnpm install` 和 `pnpm exec vite` 即可运行。
+[任务列表示例](./examples/task-board)可以按任务名或编号搜索。输入 `t3`，点 `Go offline` 再点 `Refresh`，仍能查到上次加载的任务。点 `Go online` 后选择 `Retry`，列表更新，搜索词保留。
+
+把整个目录复制到工作区外，将本仓库 pnpm pack:ui 生成的两个 tgz 放入示例的 vendor/ 目录，执行 `pnpm install` 和 `pnpm exec vite` 即可运行。
 
 ## 开发与验证
 
@@ -41,6 +43,10 @@ export function SaveAction({ save }: { save: () => void }) {
 | `pnpm test` | 打包后在 Chromium 中验证示例、键盘操作、窄屏和独立应用安装 |
 
 首次运行浏览器测试前执行 `pnpm exec playwright install chromium`。测试期间请避免同时重建站点。公开托管目录为 `apps/ui-docs/dist/`。
+
+## 组件设计与验收
+
+新增组件时，先找一个用途接近的示例，沿用 Ming UI 的排版、间距、颜色和焦点样式。按[视觉与文案](./packages/ui-core/AI.md#视觉与文案)检查标签、提示和使用说明，再按[交互完整性检查](./packages/ui-core/AI.md#交互完整性检查)验证键盘操作、失败恢复和窄屏。把适用的状态和测试写进组件清单，更新示例与组件文档，运行 `pnpm test`。
 
 ## 维护入口
 
