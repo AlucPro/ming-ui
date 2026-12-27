@@ -5,6 +5,7 @@ import { createRecorder } from '../lib/results.mjs'
 import { BROWSER_CONTEXT } from '../lib/browser.mjs'
 import { repoRoot, readJson } from '../lib/repo.mjs'
 
+const { version } = readJson(join(repoRoot, 'apps/ui-docs/package.json'))
 const SLUGS = [
   ['Link', 'link', 'ming-link', 'LinkExample.html'],
   ['Button', 'button', 'ming-button', 'ButtonExample.tsx'],
@@ -57,12 +58,12 @@ export async function run(ctx) {
     // ---------- independent opening of guide pages ----------
     const pages = [
       ['home', '/', /Ming UI/],
-      ['start', '/start/', /快速开始|Quick start|0\.2\.0/],
-      ['foundations', '/foundations/', /主题|色板|对比度|0\.2\.0/],
+      ['start', '/start/', /快速开始|Quick start/],
+      ['foundations', '/foundations/', /主题|色板|对比度/],
       ['components', '/components/', /组件目录|15/],
       ['patterns', '/patterns/', /交互示例/],
       ['ai', '/ai/', /AI 指南|AI HANDOFF/],
-      ['versions', '/versions/', /版本|0\.2\.0/],
+      ['versions', '/versions/', /版本/],
     ]
     for (const [id, route, pattern] of pages) {
       const response = await page.goto(docsUrl + route, { waitUntil: 'load' })
@@ -74,6 +75,11 @@ export async function run(ctx) {
     }
 
     await page.goto(docsUrl + '/')
+    const brand = page.getByRole('link', { name: 'Ming / UI', exact: true }).locator('img')
+    check('brand-icon', await brand.evaluate(async img => {
+      await img.decode()
+      return img.alt === '' && img.width === 24 && img.height === 24 && img.naturalWidth === 32
+    }), 'Brand mark loads without duplicating the home link name')
     const search = page.getByRole('searchbox', { name: '搜索组件' })
     await search.fill('表格')
     check('home-search', await page.locator('#search li a').allTextContents().then(names => names.includes('DataTable') && !names.includes('Dialog')), 'search by purpose')
@@ -85,7 +91,7 @@ export async function run(ctx) {
     await page.waitForSelector('main')
     const startBody = await text()
     check('start-access-paths', ['@alucpro/ming-ui-core', '@alucpro/ming-ui-react', 'data-ming-ui="light"', 'Astro', 'React', 'HTML'].every(word => startBody.includes(word)), 'HTML/Astro/React paths and package names documented')
-    check('start-version', /0\.2\.0/.test(startBody) && startBody.includes('npm install --save-exact'), 'React package availability explained')
+    check('start-version', startBody.includes(`@alucpro/ming-ui-core@${version}`) && startBody.includes(`@alucpro/ming-ui-react@${version}`) && startBody.includes('npm install --save-exact'), 'React package availability explained')
     const snippet = await page.locator('[data-code-view="quickstart"] pre').innerText()
     const sample = await context.newPage()
     await sample.route(docsUrl + '/demo.html', route => route.fulfill({ contentType: 'text/html', body: snippet }))
@@ -117,19 +123,19 @@ export async function run(ctx) {
     }), SLUGS)
     check('components-15-anchors', anchors.length === 15 && anchors.every(a => a.exists && a.hasLink && a.text.includes(a.name)), anchors.filter(a => !a.exists || !a.hasLink).map(a => a.slug).join(',') || '15 unique anchors with links to component pages')
     const indexBody = await text()
-    check('components-index-content', ['列表与操作', '阅读与导航', '0.2.0'].every(w => indexBody.includes(w)), 'component categories shown')
+    check('components-index-content', ['列表与操作', '阅读与导航', version].every(w => indexBody.includes(w)), 'component categories shown')
 
     // ---------- versions / AI handoff ----------
     await page.goto(docsUrl + '/versions/', { waitUntil: 'load' })
     await page.waitForSelector('main')
     const versions = await text()
-    check('versions-content', /0\.2\.0/.test(versions) && /(回退|升级|兼容|破坏)/.test(versions) && /CHANGELOG|变更/.test(versions), 'version 0.2.0, changelog and rollback guidance shown')
+    check('versions-content', versions.includes(version) && /(回退|升级|兼容|破坏)/.test(versions) && /CHANGELOG|变更/.test(versions), 'current version, changelog and rollback guidance shown')
     await page.goto(docsUrl + '/ai/', { waitUntil: 'load' })
     await page.waitForSelector('main')
     await page.waitForTimeout(200)
     const ai = await text()
     const downloads = await page.evaluate(() => [...document.querySelectorAll('a[download]')].map(a => ({ href: a.getAttribute('href'), download: a.getAttribute('download'), text: a.textContent?.trim() })))
-    check('ai-guide-rendered', ['SearchField', 'ListRow', 'Notice', '0.2.0', '@alucpro/ming-ui-react'].every(w => ai.includes(w)) && /(禁止|不要)/.test(ai), 'AI example includes version and package constraints')
+    check('ai-guide-rendered', ['SearchField', 'ListRow', 'Notice', version, '@alucpro/ming-ui-react'].every(w => ai.includes(w)) && /(禁止|不要)/.test(ai), 'AI example includes version and package constraints')
     check('ai-review', ai.includes('焦点') && ai.includes('清空搜索') && ai.includes('分隔线'), 'Design and recovery guidance accompanies the prompt')
     check('ai-downloads', ['/ai.md', '/components.json', '/tokens.json', '/changelog.md'].every(href => downloads.some(d => d.href === href)), JSON.stringify(downloads.map(d => d.href)))
     for (const file of ['ai.md', 'components.json', 'tokens.json']) {
@@ -292,7 +298,7 @@ export async function run(ctx) {
     let perf = null
     try { perf = JSON.parse(perfRaw) } catch {}
     const perfOut = perf ? {
-      schemaVersion: 1, kind: 'docs-perf-observation', libraryVersion: '0.2.0',
+      schemaVersion: 1, kind: 'docs-perf-observation', libraryVersion: version,
       tasks: perf.datasetSize, samples: perf.sampleCount, queries: perf.queries,
       p50Ms: perf.summary?.p50Ms, p95Ms: perf.summary?.p95Ms, maxMs: perf.summary?.maxMs,
       method: perf.method, device: perf.device, notes: perf.notes,

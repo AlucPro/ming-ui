@@ -1,10 +1,10 @@
-# Ming UI · 给其他仓库 AI 的接入指南（0.2.0）
+# Ming UI · 给其他仓库 AI 的接入指南（0.2.1）
 
-本文件与 `components.json`、`tokens.json`、`@alucpro/ming-ui-core` / `@alucpro/ming-ui-react` 0.2.0 同版本。开始任何 UI 工作前先读这里，再按任务查 `components.json` 和 `apps/ui-docs` 的示例。
+本文件与 `components.json`、`tokens.json`、`@alucpro/ming-ui-core` / `@alucpro/ming-ui-react` 0.2.1 同版本。开始任何 UI 工作前先读这里，再按任务查 `components.json` 和 `apps/ui-docs` 的示例。
 
 ## 先查什么
 
-1. 锁文件/安装清单里的 UI 版本（当前 `0.2.0`）；版本不一致时按对应版本目录或升级说明处理，不要假设新版 API 存在。
+1. 锁文件/安装清单里的 UI 版本（当前 `0.2.1`）；版本不一致时按对应版本目录或升级说明处理，不要假设新版 API 存在。
 2. `components.json`：15 个组件的 `name`、`batch`、`className`、`requiredProps`、`optionalProps`、`states`、`checks`、`example`、`docsAnchor`、`reactImport`、`exportName`。
 3. 本文件的“按页面任务选组件”表和示例文件；示例只用合成数据，不含真实接口或密钥。
 4. `tokens.json` 的语义色、字体栈、字号、间距、焦点；不要手写主题色，不要复制旧站 CSS。

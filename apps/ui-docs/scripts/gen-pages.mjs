@@ -4,12 +4,14 @@
 // data-page/data-slug marker; the shared entry script renders the page body.
 // Keeping this generator in the repo makes the multi-page shell reviewable,
 // while the generated files are ordinary static HTML committed with the app.
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const appRoot = path.resolve(here, '..')
+
+const { version } = JSON.parse(readFileSync(path.join(appRoot, 'package.json'), 'utf8'))
 
 const COMPONENTS = [
   ['link', 'Link', 'A'],
@@ -30,13 +32,13 @@ const COMPONENTS = [
 ]
 
 const ROUTES = [
-  { file: 'index.html', page: 'home', title: 'Ming UI · 组件与阅读主题', description: 'Ming UI 0.2.0：控制台与阅读共用的浅色主题、组件手册与交互场景。' },
+  { file: 'index.html', page: 'home', title: 'Ming UI · 组件与阅读主题', description: `Ming UI ${version} 提供中英文排版样式和 React 组件。下载 CSS，或直接试用文章目录、编辑列表和键盘操作示例。` },
   { file: 'start/index.html', page: 'start', title: '快速开始 · Ming UI', description: '下载样式表，给 HTML、Astro 或 React 页面添加 Ming UI 样式。' },
   { file: 'foundations/index.html', page: 'foundations', title: '主题基础 · Ming UI', description: 'Ming UI 的色板与对比度、双语字阶、间距、焦点、密度与字体回退。' },
   { file: 'components/index.html', page: 'components', title: '组件目录 · Ming UI', description: '浏览 15 个组件的用法和示例。' },
   { file: 'patterns/index.html', page: 'patterns', title: '交互模式 · Ming UI', description: '试用文章筛选、断网重试和任务列表。' },
   { file: 'ai/index.html', page: 'ai', title: 'AI 指南 · Ming UI', description: '下载 Ming UI 使用指南、组件清单和主题变量。' },
-  { file: 'versions/index.html', page: 'versions', title: '版本与变更 · Ming UI', description: 'Ming UI 0.2.0 的变更记录和兼容性说明。' },
+  { file: 'versions/index.html', page: 'versions', title: '版本与变更 · Ming UI', description: `Ming UI ${version} 的变更记录和兼容性说明。` },
 ]
 
 function documentFor({ title, description, page, slug, name, batch }) {
@@ -49,7 +51,9 @@ function documentFor({ title, description, page, slug, name, batch }) {
   <meta name="color-scheme" content="light">
   <meta name="description" content="${description}">
   <title>${title}</title>
-  <link rel="icon" href="data:,">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/ming-ui.png">
   <script type="module" src="/src/main.tsx"></script>
 </head>
 <body ${bodyAttrs}>

@@ -164,6 +164,19 @@ export async function runCheck({ log = message => console.log('[ui:check] ' + me
   for (const name of REACT_EXPORTS) check(`react-export-${name}`, exported.has(name), name)
   check('react-export-count', REACT_EXPORTS.every(n => exported.has(n)) && !exported.has('Link') && !exported.has('Select'), `exports: ${[...exported].sort().join(', ')}`)
 
+  // The install commands and standalone example ship separately from the workspace.
+  const demo = readJson(join(repoRoot, 'examples/task-board/package.json'))
+  for (const pkg of [corePkg, reactPkg]) {
+    const archive = pkg.name.slice(1).replace('/', '-') + '-' + pkg.version + '.tgz'
+    check('demo-' + pkg.name, demo.dependencies[pkg.name] === 'file:vendor/' + archive, archive)
+  }
+  for (const file of ['README.md', 'README.zh-CN.md']) {
+    const guide = read(file)
+    const paths = [...guide.matchAll(/(?:\]\(|src=")(\.\/[^")#]+)/g)].map(match => match[1])
+    check('guide-' + file, [corePkg, reactPkg].every(pkg => guide.includes(pkg.name + '@' + pkg.version)) &&
+      paths.includes('./docs/media/task-board.gif') && paths.every(exists), 'Install versions and local files in ' + file)
+  }
+
   // ---------- tokens / CSS ----------
   const tokens = readJson(join(repoRoot, 'packages/ui-core/src/tokens.json'))
   check('tokens-schema', tokens.schemaVersion === 1 && tokens.libraryVersion === corePkg.version && tokens.unit === 'px', `schema=${tokens.schemaVersion} version=${tokens.libraryVersion} unit=${tokens.unit}`)
@@ -250,6 +263,14 @@ export async function runCheck({ log = message => console.log('[ui:check] ' + me
   const routes = ['', 'start', 'foundations', 'components', 'patterns', 'ai', 'versions', ...VALID_KEYS.map(k => 'components/' + k)]
   const missingRoutes = routes.filter(route => !existsSync(join(docsDist, route, 'index.html')))
   check('docs-routes', missingRoutes.length === 0, missingRoutes.length ? 'missing: ' + missingRoutes.join(', ') : `${routes.length} static entries`)
+  const missingIcons = routes.filter(route => {
+    const page = join(docsDist, route, 'index.html')
+    if (!existsSync(page)) return true
+    const html = readFileSync(page, 'utf8')
+    return ![16, 32].every(size => html.includes(`sizes="${size}x${size}" href="/favicon-${size}.png"`)) ||
+      !html.includes('rel="apple-touch-icon" href="/ming-ui.png"')
+  })
+  check('docs-icons', !missingIcons.length, missingIcons.length ? missingIcons.join(', ') : 'All static entries include both favicon sizes and the touch icon')
   for (const file of ['ai.md', 'changelog.md', 'components.json', 'tokens.json', 'ming-ui.css']) {
     const source = file.endsWith('.md') ? 'resources' : 'public'
     check('docs-download-' + file, existsSync(join(docsDist, file)) &&

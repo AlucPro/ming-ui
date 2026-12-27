@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@alucpro/ming-ui-core": "file:vendor/alucpro-ming-ui-core-0.2.0.tgz",
-    "@alucpro/ming-ui-react": "file:vendor/alucpro-ming-ui-react-0.2.0.tgz",
+    "@alucpro/ming-ui-core": "file:vendor/alucpro-ming-ui-core-0.2.1.tgz",
+    "@alucpro/ming-ui-react": "file:vendor/alucpro-ming-ui-react-0.2.1.tgz",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

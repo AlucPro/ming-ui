@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Public downloads are built separately from internal package documentation.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { brandFiles } from './public-content.mjs'
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -120,6 +121,9 @@ if (tokenVersion !== version) {
 }
 
 if (!existsSync(publicDir)) mkdirSync(publicDir, { recursive: true })
+for (const file of brandFiles) {
+  copyFileSync(path.join(appRoot, 'resources/brand', file), path.join(publicDir, file))
+}
 const entries = components.components.map(({
   name, className, platforms, requiredProps, optionalProps, states,
   docsAnchor, reactImport, exportName,

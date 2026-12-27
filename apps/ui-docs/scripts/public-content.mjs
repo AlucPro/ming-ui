@@ -3,7 +3,8 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 // The public site consists only of page shells, generated assets and these downloads.
-const downloads = new Set(['ai.md', 'changelog.md', 'components.json', 'tokens.json', 'ming-ui.css'])
+export const brandFiles = ['ming-ui.svg', 'ming-ui.png', 'favicon-16.png', 'favicon-32.png']
+const downloads = new Set([...brandFiles, 'ai.md', 'changelog.md', 'components.json', 'tokens.json', 'ming-ui.css'])
 const internal = /aluc-web|alucard|aluc\.me|\.local\/|\/Users\/|\/home\/[^/]+\/|apps\/ui-docs|packages\/ui-|scripts\/ui-v1|results\/perf-docs|design doc 23|pnpm ui:|PRIVATE PREVIEW|私有首版|[AB] 批|验收脚本|\/sre\/cloudflare|-----BEGIN [A-Z ]*PRIVATE KEY-----/i
 
 export function publicContentIssues(root) {

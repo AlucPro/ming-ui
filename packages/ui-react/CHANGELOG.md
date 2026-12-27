@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 — 2026-12-27
+
+- Updated usage examples and documentation. The nine component exports, types and React peer range are unchanged.
+
 ## 0.2.0 — 2026-12-25
 
 - 使用 @alucpro 作用域。React 入口提供 ESM 和类型声明。核心包提供 CSS、令牌与组件清单。

@@ -1,4 +1,4 @@
-/* Ming UI 0.2.0 · light theme.
+/* Ming UI 0.2.1 · light theme.
    tokens.json is the semantic source; `pnpm ui:check` verifies every value below against it.
    Only variables and root-scoped base rules live here: no fonts, no bare element selectors, no remote URLs. */
 [data-ming-ui="light"] {

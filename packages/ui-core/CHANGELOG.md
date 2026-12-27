@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 — 2026-12-27
+
+- Updated the component manifest and the writing, focus and recovery guidance in `AI.md`. Theme values and CSS rules are unchanged.
+
 ## 0.2.0 — 2026-12-25
 
 - 使用 @alucpro 作用域。React 入口提供 ESM 和类型声明。核心包提供 CSS、令牌与组件清单。

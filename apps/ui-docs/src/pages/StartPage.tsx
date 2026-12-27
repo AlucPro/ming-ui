@@ -1,4 +1,4 @@
-import DocsLayout from '../components/DocsLayout'
+import DocsLayout, { VERSION } from '../components/DocsLayout'
 import Section from '../components/Section'
 import CodeView from '../components/CodeView'
 
@@ -24,7 +24,7 @@ export default function StartPage() {
   return (
     <DocsLayout active="start">
       <h1 className="docs-h1">快速开始</h1>
-      <p className="docs-lede">下载一份 CSS，就能给现有网页加上 Ming UI。下面的读书笔记只用 HTML，点开「本周摘录」试试。</p>
+      <p className="docs-lede">只用 HTML 和 CSS 就能做出下面这页笔记。点开“本周摘录”，看看浏览器自带的折叠效果。</p>
       <Section id="html" title="用 HTML 做一页笔记">
         <div className="docs-example-live">
           <article className="ming-prose" lang="zh-CN">
@@ -33,18 +33,18 @@ export default function StartPage() {
             <details className="ming-disclosure"><summary>本周摘录</summary><p>傍晚的光落在书脊上。</p></details>
           </article>
         </div>
-        <p><a href="/ming-ui.css" download>下载 ming-ui.css</a>，把下面的代码保存为同一文件夹里的 <code>index.html</code>，用浏览器打开。</p>
+        <p><a href="/ming-ui.css" download>下载 ming-ui.css</a>。把下面的代码保存为 <code>index.html</code>，与样式表放在同一目录，再用浏览器打开。</p>
         <CodeView code={example} label="index.html" name="quickstart" />
-        <p>只想改变一段内容的样式？给包住它的元素加上 <code>data-ming-ui="light"</code>。正文再加 <code>ming-prose</code>，其余页面保持原样。</p>
+        <p>只想改正文？在外层容器上加 <code>data-ming-ui="light"</code>，在里面的 <code>article</code> 上加 <code>class="ming-prose"</code>。按文章语言设置 <code>lang="zh-CN"</code> 或 <code>lang="en"</code>。</p>
       </Section>
       <Section id="astro" title="在 Astro 里使用">
-        <p>把样式表放到 <code>public</code> 目录，在布局的 head 里加入下面这行。把上例的 main 部分放到页面里即可。</p>
+        <p>把 <code>ming-ui.css</code> 放进 <code>public/</code>，在布局文件的 <code>head</code> 里加入下面这行，再把上例的 <code>main</code> 复制到页面里。</p>
         <CodeView label="布局" code={'<link rel="stylesheet" href="/ming-ui.css">'} name="astro" />
       </Section>
       <Section id="react" title="在 React 里使用">
-        <p>在 JSX 中把 <code>class</code> 换成 <code>className</code>。页面加载同一份 CSS 后，就能使用 HTML 示例。</p>
-        <p>在使用 React 19.3.1 的项目里，安装同一版本的样式包和组件包。把下面的样式导入放在应用入口。</p>
-        <CodeView label="npm" name="install" code="npm install --save-exact @alucpro/ming-ui-core@0.2.0 @alucpro/ming-ui-react@0.2.0" />
+        <p>如果只需要笔记的排版，继续用下载的样式表，把 JSX 里的 <code>class</code> 改为 <code>className</code> 即可。</p>
+        <p>要使用下面的打印按钮，请在已有 React 19.3.1 的项目里安装同一版本的核心包和组件包。</p>
+        <CodeView label="npm" name="install" code={`npm install --save-exact @alucpro/ming-ui-core@${VERSION} @alucpro/ming-ui-react@${VERSION}`} />
         <CodeView label="App.tsx" name="react" code={`import '@alucpro/ming-ui-core/theme.css'
 import '@alucpro/ming-ui-core/controls.css'
 import { Button } from '@alucpro/ming-ui-react'
@@ -52,6 +52,7 @@ import { Button } from '@alucpro/ming-ui-react'
 export default function App() {
   return <main data-ming-ui="light"><Button onClick={() => window.print()}>打印</Button></main>
 }`} />
+        <p>先导入主题，再导入控件样式。页面里还有文章或代码块时，再导入 <code>@alucpro/ming-ui-core/prose.css</code>。</p>
         <p><a href="/components/">查看组件目录</a> · <a href="/foundations/">更改颜色与字号</a></p>
       </Section>
     </DocsLayout>

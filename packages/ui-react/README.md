@@ -1,13 +1,30 @@
-# @alucpro/ming-ui-react 0.2.0
+# @alucpro/ming-ui-react 0.2.1
 
-Ming UI 的 React 交互组件，配合 `@alucpro/ming-ui-core` 的三份样式使用。`react` 为 peer 依赖（^19.3.1），不依赖 `react-dom`、路由或数据层；从包名直接导入组件和类型。
+Nine React components for searchable lists, keyboard navigation and dialogs. Requires React `^19.3.1`. Load the matching core styles in your app.
+
+[Docs](https://ui.aluc.me/) · [English guide](https://github.com/AlucPro/ming-ui#guide) · [中文指南](https://github.com/AlucPro/ming-ui/blob/main/README.zh-CN.md)
+
+```sh
+npm install --save-exact @alucpro/ming-ui-core@0.2.1 @alucpro/ming-ui-react@0.2.1
+```
 
 ```tsx
 import '@alucpro/ming-ui-core/theme.css'
 import '@alucpro/ming-ui-core/controls.css'
-import '@alucpro/ming-ui-core/prose.css'
-import { Button, SearchField, FilterGroup, Toolbar, ListRow, Notice, EmptyState, ModuleSwitcher, Dialog } from '@alucpro/ming-ui-react'
+import { Button } from '@alucpro/ming-ui-react'
+
+export default function PrintPage() {
+  return (
+    <main data-ming-ui="light">
+      <Button variant="primary" onClick={() => window.print()}>Print</Button>
+    </main>
+  )
+}
 ```
+
+Your app owns data, requests and navigation. [See all component examples](https://ui.aluc.me/components/).
+
+## 组件用法
 
 | 导出 | 行为摘要 |
 | --- | --- |

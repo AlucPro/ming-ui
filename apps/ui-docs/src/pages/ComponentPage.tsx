@@ -41,7 +41,7 @@ function ExampleLive({ example, name }: { example: ExampleModule; name: string }
           }, 1800)
         })
         .catch(() => {
-          if (status) status.textContent = '复制失败，请手动选择代码文本'
+          if (status) status.textContent = '复制失败。请选中代码，手动复制。'
         })
     }
     root.addEventListener('click', onClick)
@@ -60,7 +60,7 @@ function ExampleLive({ example, name }: { example: ExampleModule; name: string }
   const Component = example.Component
   return (
     <div className="docs-example-live" data-example={name} data-example-live={example.key} data-example-kind="react" ref={rootRef}>
-      {Component ? <Component /> : <p role="alert">示例组件 {example.file} 没有默认导出，无法渲染。</p>}
+      {Component ? <Component /> : <p role="alert">无法显示示例。请检查 {example.file} 是否有默认导出。</p>}
     </div>
   )
 }
@@ -90,13 +90,13 @@ function ComponentArticle({ doc }: { doc: ComponentDoc }) {
             <CodeView code={example.raw} label={`${doc.exampleFile} · 完整示例源码`} name={`${doc.exampleKey}-source`} />
           </>
         ) : (
-          <p role="alert">暂时无法显示这个示例。</p>
+          <p role="alert">暂时无法显示示例。请先看下方的用法。</p>
         )}
       </Section>
 
-      <Section id="usage" title="可复制用法">
-        <p>先按<a href="/start/">快速开始</a>引入样式。{doc.kind === 'react' && '这段代码需要项目中已有 @alucpro/ming-ui-react。'}</p>
-        <CodeView code={doc.usage} label={doc.kind === 'react' ? '最小用法 · tsx' : '最小用法 · html'} name={`${doc.slug}-usage`} />
+      <Section id="usage" title="基本用法">
+        <p>按<a href="/start/">快速开始</a>引入样式。{doc.kind === 'react' && <>还需安装 <code>@alucpro/ming-ui-react</code>。</>}</p>
+        <CodeView code={doc.usage} label={doc.kind === 'react' ? 'React · TSX' : 'HTML'} name={`${doc.slug}-usage`} />
       </Section>
 
       <Section id="api" title={doc.kind === 'react' ? '参数（React props）' : 'HTML 结构'}>
@@ -117,7 +117,7 @@ function ComponentArticle({ doc }: { doc: ComponentDoc }) {
             <thead>
               <tr>
                 <th scope="col">状态</th>
-                <th scope="col">行为与呈现</th>
+                <th scope="col">页面表现</th>
               </tr>
             </thead>
             <tbody>
@@ -132,12 +132,12 @@ function ComponentArticle({ doc }: { doc: ComponentDoc }) {
         </div>
       </Section>
 
-      <Section id="keyboard" title="键盘与可访问语义">
+      <Section id="keyboard" title="键盘与无障碍">
         <h3>键盘</h3>
         <ul>
           {doc.keyboard.map((item, itemIndex) => <li key={itemIndex}><RichText text={item} /></li>)}
         </ul>
-        <h3>可访问语义</h3>
+        <h3>无障碍说明</h3>
         <ul>
           {doc.a11y.map((item, itemIndex) => <li key={itemIndex}><RichText text={item} /></li>)}
         </ul>
@@ -147,9 +147,9 @@ function ComponentArticle({ doc }: { doc: ComponentDoc }) {
         <div className="docs-counter">
           <p className="docs-tag docs-tag--wrong">✗ 反例 · {doc.counterexample.title}</p>
           <p><RichText text={doc.counterexample.why} /></p>
-          <CodeView code={doc.counterexample.wrong} label="反例 · 错误用法" name={`${doc.slug}-wrong`} />
+          <CodeView code={doc.counterexample.wrong} label="错误用法" name={`${doc.slug}-wrong`} />
           <p className="docs-tag docs-tag--right">✓ 修正</p>
-          <CodeView code={doc.counterexample.right} label="修正 · 正确用法" name={`${doc.slug}-right`} />
+          <CodeView code={doc.counterexample.right} label="修改后" name={`${doc.slug}-right`} />
           <p><RichText text={doc.counterexample.note} /></p>
         </div>
       </Section>
@@ -161,7 +161,7 @@ function ComponentArticle({ doc }: { doc: ComponentDoc }) {
             if (!target) return null
             return <li key={slug}><a href={`/components/${slug}/`}>{target.name}</a></li>
           })}
-          {doc.slug === 'module-switcher' ? <li><a href="/patterns/#scenario-macos">在模式页查看模块切换的实际菜单</a></li> : null}
+          {doc.slug === 'module-switcher' ? <li><a href="/patterns/#scenario-macos">查看 Tasks 链接指向的任务列表</a></li> : null}
         </ul>
         <p className="docs-meta"><a href="/components.json" download>下载组件清单</a></p>
       </Section>
@@ -182,7 +182,7 @@ export default function ComponentPage({ slug }: { slug: string }) {
       <DocsLayout active="components">
         <p className="docs-kicker">COMPONENTS</p>
         <h1 className="docs-h1">未知组件</h1>
-        <p role="alert">没有名为 “{slug}” 的组件文档。请回到 <a href="/components/">组件目录</a> 选择 15 项之一。</p>
+        <p role="alert">没有找到“{slug}”的文档。请在<a href="/components/">组件目录</a>中按名称查找。</p>
       </DocsLayout>
     )
   }

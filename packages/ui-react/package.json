@@ -1,6 +1,6 @@
 {
   "name": "@alucpro/ming-ui-react",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "type": "module",
   "description": "React interaction components for Ming UI.",
@@ -19,5 +19,15 @@
   "devDependencies": {
     "@types/react": "19.3.4",
     "react": "19.3.1"
-  }
+  },
+  "homepage": "https://ui.aluc.me/",
+  "bugs": {
+    "url": "https://github.com/AlucPro/ming-ui/issues"
+  },
+  "keywords": [
+    "ming-ui",
+    "react",
+    "components",
+    "accessibility"
+  ]
 }

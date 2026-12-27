@@ -1,6 +1,6 @@
 {
   "name": "@alucpro/ming-ui-core",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "type": "module",
   "description": "Ming UI light theme, control styles and prose styles for console and reading surfaces.",
@@ -17,5 +17,15 @@
     "README.md",
     "AI.md",
     "CHANGELOG.md"
+  ],
+  "homepage": "https://ui.aluc.me/",
+  "bugs": {
+    "url": "https://github.com/AlucPro/ming-ui/issues"
+  },
+  "keywords": [
+    "ming-ui",
+    "css",
+    "typography",
+    "accessibility"
   ]
 }

@@ -73,7 +73,7 @@ export default function DocsLayout({ active, children }: DocsLayoutProps) {
       <a className="docs-skip" href="#content">跳到正文</a>
       <header className="docs-header">
         <div className="docs-header-inner">
-          <a className="docs-brand" href="/">Ming / UI</a>
+          <a className="docs-brand" href="/"><img src="/ming-ui.svg" width="24" height="24" alt="" />Ming / UI</a>
           <span className="docs-version" aria-label={`版本 ${VERSION}`}>v{VERSION}</span>
           <nav className="docs-nav" aria-label="站点导航">
             {NAV.map((item) => (

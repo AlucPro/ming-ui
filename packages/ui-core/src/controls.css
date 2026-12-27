@@ -1,4 +1,4 @@
-/* Ming UI 0.2.0 · controls.
+/* Ming UI 0.2.1 · controls.
    Every rule is scoped to [data-ming-ui="light"] (the theme root itself or a descendant) or a .ming-* class
    inside it. No bare element selectors, no global reset, no font binaries. */
 

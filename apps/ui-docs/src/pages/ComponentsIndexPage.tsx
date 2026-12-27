@@ -30,9 +30,9 @@ export default function ComponentsIndexPage() {
         <a href="/">首页</a> <span aria-hidden="true">/</span> <span aria-current="page">组件目录</span>
       </nav>
       <h1 className="docs-h1">组件目录</h1>
-      <p className="docs-lede">选一个组件试试。标有 HTML / CSS 的示例只用浏览器自带的元素和样式表。</p>
+      <p className="docs-lede">每个组件都有可试用的示例和源码。标有 HTML / CSS 的示例使用原生元素，页面无需安装 React。</p>
 
-      <ul className="docs-chips" aria-label="组件锚点">
+      <ul className="docs-chips" aria-label="按名称查找组件">
         {COMPONENT_DOCS.map((doc) => (
           <li key={doc.slug}><a href={`#${doc.slug}`}>{doc.name}</a></li>
         ))}
@@ -54,7 +54,7 @@ export default function ComponentsIndexPage() {
 
       <nav className="docs-pager" aria-label="文档翻页">
         <a href="/foundations/" rel="prev">主题基础</a>
-        <a href="/patterns/" rel="next">交互模式</a>
+        <a href="/patterns/" rel="next">交互示例</a>
       </nav>
     </DocsLayout>
   )

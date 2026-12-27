@@ -70,7 +70,7 @@ export default function PatternsPage() {
   return (
     <DocsLayout active="patterns">
       <h1 className="docs-h1">交互示例</h1>
-      <p className="docs-lede">试着筛选文章、模拟断网或用键盘查看任务。切换标签会保留你的操作，刷新页面就能重来。</p>
+      <p className="docs-lede">这三个示例都用模拟数据。切换标签会保留搜索词和筛选条件，刷新页面就能从头再试。</p>
       <div className="docs-tabs" role="tablist" aria-label="交互场景">
         {TABS.map((tab, index) => (
           <button
@@ -121,14 +121,14 @@ export default function PatternsPage() {
 
       <Section id="tips" title="可以这样试">
         <ul>
-          <li>编辑列表里搜索 quiet，点 Simulate offline。断网时还能看上次的结果，点 Retry 继续编辑。</li>
-          <li>在文章目录里选 Life 和 Undated。没有结果时，点 Clear search 清除两个筛选条件。</li>
-          <li>在任务里搜索 Check，按 Tab 选中第一行，按 Enter 打开详情。按 Esc 会回到这一行。</li>
+          <li>在“编辑列表”里搜 <code>quiet</code>，点 Simulate offline。列表仍在，但不能新建文章。点 Retry 后会恢复连接，搜索词也还在。</li>
+          <li>在“文章目录”里把 Topic 设为 Life，Year 设为 Undated。没有文章符合这两个条件，点 Clear search 可看全部文章。</li>
+          <li>在“桌面任务”里搜 <code>Check</code>，会剩下 100 条。按 Tab 把焦点移到第一行，按 Enter 打开详情，按 Esc 回到这一行。</li>
         </ul>
       </Section>
-      <Section id="measure" title="如何看懂任务列表的测速结果">
-        <p>运行测速会连续切换 30 次搜索词。每次从开始筛选计时，直到更新列表后的下一次动画帧回调。P95 表示约 95% 的样本耗时不超过这个数值。</p>
-        <p>结果受设备和浏览器负载影响，适合在同一设备上比较。它不包含网络耗时，也不能代表原生应用的性能。</p>
+      <Section id="measure" title="任务搜索有多快？">
+        <p>在“桌面任务”里点 Run 1,000-task benchmark。示例会连续切换 30 次搜索词，每次从搜索词改变开始计时，直到列表更新后的下一次动画帧回调。</p>
+        <p>把 30 次用时从短到长排列，第 29 个数就是 P95。请在同一设备、相近的浏览器负载下比较。这里测的是浏览器里的本地筛选，不含网络请求时间。</p>
       </Section>
       <nav className="docs-pager" aria-label="文档翻页">
         <a href="/components/" rel="prev">组件目录</a>
