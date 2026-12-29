@@ -181,6 +181,30 @@ a:focus-visible {
   line-height: 1.4;
 }
 
+.docs-lang-switcher {
+  appearance: none;
+  margin: 0 0 0 6px;
+  padding: 6px 8px;
+  min-height: 36px;
+  border: 0;
+  background: transparent;
+  color: var(--docs-text);
+  font-family: var(--docs-mono);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.docs-lang-switcher:is(:hover, :focus-visible) {
+  color: var(--docs-accent);
+  text-decoration-thickness: 2px;
+}
+
 .docs-nav a {
   display: inline-flex;
   align-items: center;

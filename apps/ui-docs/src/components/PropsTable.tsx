@@ -1,17 +1,19 @@
 import type { PropRow, StructureRow } from '../data/components'
+import { useI18n } from '../lib/i18n'
 import RichText from './RichText'
 
 export function PropsTable({ rows }: { rows: PropRow[] }) {
+  const { pick } = useI18n()
   return (
-    <div className="docs-table-wrap" role="region" aria-label="React props 表" tabIndex={0}>
+    <div className="docs-table-wrap" role="region" aria-label={pick('React props 表', 'React props table')} tabIndex={0}>
       <table className="docs-table" data-testid="props-table">
-        <caption className="docs-sr-only">React props：名称、类型、默认值与说明</caption>
+        <caption className="docs-sr-only">{pick('React props：名称、类型、默认值与说明', 'React props: name, type, default value, and description')}</caption>
         <thead>
           <tr>
             <th scope="col">Prop</th>
-            <th scope="col">类型</th>
-            <th scope="col">默认值</th>
-            <th scope="col">说明</th>
+            <th scope="col">{pick('类型', 'Type')}</th>
+            <th scope="col">{pick('默认值', 'Default')}</th>
+            <th scope="col">{pick('说明', 'Description')}</th>
           </tr>
         </thead>
         <tbody>
@@ -19,7 +21,7 @@ export function PropsTable({ rows }: { rows: PropRow[] }) {
             <tr key={row.name}>
               <th scope="row">
                 <code>{row.name}</code>
-                {row.required ? <span className="docs-req"> 必填</span> : null}
+                {row.required ? <span className="docs-req">{pick(' 必填', ' required')}</span> : null}
               </th>
               <td><code>{row.type}</code></td>
               <td>{row.defaultValue ? <code>{row.defaultValue}</code> : '—'}</td>
@@ -33,15 +35,16 @@ export function PropsTable({ rows }: { rows: PropRow[] }) {
 }
 
 export function StructureTable({ rows }: { rows: StructureRow[] }) {
+  const { pick } = useI18n()
   return (
-    <div className="docs-table-wrap" role="region" aria-label="HTML 结构表" tabIndex={0}>
+    <div className="docs-table-wrap" role="region" aria-label={pick('HTML 结构表', 'HTML structure table')} tabIndex={0}>
       <table className="docs-table" data-testid="structure-table">
-        <caption className="docs-sr-only">HTML 结构：元素、属性与说明</caption>
+        <caption className="docs-sr-only">{pick('HTML 结构：元素、属性与说明', 'HTML structure: element, attributes, and description')}</caption>
         <thead>
           <tr>
-            <th scope="col">结构</th>
-            <th scope="col">属性 / 约定</th>
-            <th scope="col">说明</th>
+            <th scope="col">{pick('结构', 'Element')}</th>
+            <th scope="col">{pick('属性 / 约定', 'Attributes')}</th>
+            <th scope="col">{pick('说明', 'Description')}</th>
           </tr>
         </thead>
         <tbody>

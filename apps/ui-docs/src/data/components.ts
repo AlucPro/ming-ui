@@ -1202,9 +1202,18 @@ const lines = 120</code></pre>`,
   },
 ]
 
+import { COMPONENT_DOCS_EN } from './components.en'
+
 export const COMPONENT_SLUGS = COMPONENT_DOCS.map((doc) => doc.slug)
 export const COMPONENT_NAMES = COMPONENT_DOCS.map((doc) => doc.name)
 
 export function getComponentDoc(slug: string): ComponentDoc | undefined {
   return COMPONENT_DOCS.find((doc) => doc.slug === slug)
+}
+
+export function localizeComponentDoc(doc: ComponentDoc, locale: 'zh-CN' | 'en'): ComponentDoc {
+  if (locale !== 'en') return doc
+  const overlay = COMPONENT_DOCS_EN[doc.slug]
+  if (!overlay) return doc
+  return { ...doc, ...overlay }
 }

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { copyText } from '../lib/copy'
+import { useI18n } from '../lib/i18n'
 
 interface CodeViewProps {
   code: string
@@ -19,6 +20,7 @@ type CopyState = 'idle' | 'copied' | 'failed'
  * only this region scrolls. Feedback is announced through role="status".
  */
 export default function CodeView({ code, label, name, preId }: CodeViewProps) {
+  const { pick } = useI18n()
   const [state, setState] = useState<CopyState>('idle')
   const timer = useRef<number | null>(null)
 
@@ -52,10 +54,14 @@ export default function CodeView({ code, label, name, preId }: CodeViewProps) {
           className="docs-copy"
           data-copy-button={name ?? label}
           data-copied={state === 'copied' ? 'true' : 'false'}
-          aria-label={`复制代码：${label}`}
+          aria-label={pick(`复制代码：${label}`, `Copy code: ${label}`)}
           onClick={onCopy}
         >
-          {state === 'copied' ? '✓ 已复制' : state === 'failed' ? '复制失败，请手动选择' : '复制代码'}
+          {state === 'copied'
+            ? pick('✓ 已复制', '✓ Copied')
+            : state === 'failed'
+              ? pick('复制失败，请手动选择', 'Copy failed — select manually')
+              : pick('复制代码', 'Copy')}
         </button>
       </div>
       <pre
@@ -63,12 +69,16 @@ export default function CodeView({ code, label, name, preId }: CodeViewProps) {
         id={preId}
         data-testid={testId}
         tabIndex={0}
-        aria-label={`${label} 代码`}
+        aria-label={pick(`${label} 代码`, `${label} code`)}
       >
         <code>{code}</code>
       </pre>
       <span className="docs-sr-only" role="status" aria-live="polite">
-        {state === 'copied' ? '代码已复制到剪贴板' : state === 'failed' ? '复制失败，请手动选择代码文本' : ''}
+        {state === 'copied'
+          ? pick('代码已复制到剪贴板', 'Code copied to clipboard')
+          : state === 'failed'
+            ? pick('复制失败，请手动选择代码文本', 'Copy failed — please select the code manually')
+            : ''}
       </span>
     </div>
   )
